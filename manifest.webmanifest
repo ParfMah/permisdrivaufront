@@ -1,0 +1,42 @@
+{
+  "name": "DriveEU — Permis de conduire européen",
+  "short_name": "DriveEU",
+  "description": "Plateforme européenne certifiée d'accompagnement à l'obtention légale du permis de conduire.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0f1e",
+  "theme_color": "#2563eb",
+  "lang": "fr",
+  "orientation": "portrait-primary",
+  "categories": ["education", "lifestyle"],
+  "icons": [
+    { "src": "images/logo-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "images/logo-mark.svg", "sizes": "192x192", "type": "image/svg+xml" },
+    { "src": "images/logo-mark.svg", "sizes": "512x512", "type": "image/svg+xml" }
+  ],
+  "screenshots": [
+    {
+      "src": "images/logo-mark.svg",
+      "sizes": "390x844",
+      "type": "image/svg+xml",
+      "form_factor": "narrow",
+      "label": "Tableau de bord DriveEU"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Simulateur",
+      "short_name": "Simulateur",
+      "description": "Lancer le simulateur d'examen",
+      "url": "/pages/simulateur.html",
+      "icons": [{ "src": "images/logo-mark.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Mon espace",
+      "short_name": "Dashboard",
+      "description": "Accéder à mon espace personnel",
+      "url": "/pages/dashboard.html",
+      "icons": [{ "src": "images/logo-mark.svg", "sizes": "any" }]
+    }
+  ]
+}

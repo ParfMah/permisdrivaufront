@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Espace — DriveEU</title>
+  <meta name="description" content="Espace privé DriveEU">
+  <meta property="og:image" content="https://driveeu.eu/images/logo-mark.svg">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../images/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#0a0f1e; --navy-mid:#0f172a; --navy-card:#131c2e; --navy-hover:#1a2540;
+      --blue:#1e40af; --blue-bright:#2563eb; --blue-glow:#60a5fa;
+      --green:#059669; --green-light:#34d399; --green-bg:rgba(5,150,105,.12);
+      --purple:#7c3aed; --purple-light:#a78bfa; --purple-bg:rgba(124,58,237,.12);
+      --orange:#ea580c; --orange-light:#fb923c; --orange-bg:rgba(234,88,12,.12);
+      --pink:#db2777; --pink-light:#f472b6; --pink-bg:rgba(219,39,119,.12);
+      --cyan:#0891b2; --cyan-light:#22d3ee; --cyan-bg:rgba(8,145,178,.12);
+      --gold:#d97706; --gold-light:#fbbf24;
+      --white:#f8fafc; --grey-100:#e2e8f0; --grey-300:#94a3b8;
+      --grey-400:#64748b; --grey-600:#334155;
+      --border:rgba(255,255,255,.08); --border-bright:rgba(255,255,255,.14);
+      --font:'Plus Jakarta Sans',system-ui,sans-serif;
+      --radius:12px; --radius-lg:16px; --radius-xl:20px;
+      --shadow:0 4px 24px rgba(0,0,0,.35); --shadow-lg:0 8px 40px rgba(0,0,0,.5);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{font-size:16px;overflow-x:hidden;scroll-behavior:smooth;}
+    body{font-family:var(--font);background:var(--navy);color:var(--white);line-height:1.6;overflow-x:hidden;}
+    a{color:inherit;text-decoration:none;}
+    button{cursor:pointer;font-family:var(--font);}
+    img{max-width:100%;height:auto;}
+
+    /* ── Layout ─────────────────────────── */
+    .db-wrap{display:grid;grid-template-columns:260px 1fr;min-height:100vh;}
+    @media(max-width:1024px){.db-wrap{grid-template-columns:72px 1fr;}}
+    @media(max-width:640px){.db-wrap{grid-template-columns:1fr;}}
+
+    /* ── Sidebar ─────────────────────────── */
+    .db-sidebar{
+      background:var(--navy-mid);border-right:1px solid var(--border);
+      position:sticky;top:0;height:100vh;overflow-y:auto;
+      display:flex;flex-direction:column;padding:1.5rem 1rem;
+      scrollbar-width:none;z-index:100;
+    }
+    .db-sidebar::-webkit-scrollbar{display:none;}
+    @media(max-width:640px){.db-sidebar{display:none;}}
+
+    .db-logo{display:flex;align-items:center;gap:.625rem;padding:.5rem .5rem 2rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem;}
+    .db-logo img{height:36px;}
+    .db-logo-text{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;}
+    .db-logo-text span{background:linear-gradient(135deg,#60a5fa,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    @media(max-width:1024px){.db-logo-text,.db-nav-label,.db-section-title{display:none;}}
+
+    .db-section-title{font-size:.68rem;color:var(--grey-400);text-transform:uppercase;letter-spacing:.1em;font-weight:600;padding:.25rem .5rem;margin-bottom:.5rem;margin-top:.75rem;}
+
+    .db-nav-item{
+      display:flex;align-items:center;gap:.75rem;
+      padding:.625rem .75rem;border-radius:var(--radius);
+      font-size:.875rem;font-weight:500;color:var(--grey-300);
+      transition:all .2s;cursor:pointer;border:none;background:none;width:100%;text-align:left;
+    }
+    .db-nav-item:hover{background:var(--navy-hover);color:var(--white);}
+    .db-nav-item.active{background:rgba(37,99,235,.18);color:var(--blue-glow);font-weight:600;}
+    .db-nav-item.active .db-nav-icon{color:var(--blue-glow);}
+    .db-nav-icon{font-size:1.1rem;flex-shrink:0;width:22px;text-align:center;}
+    .db-nav-badge{margin-left:auto;background:var(--blue-bright);color:#fff;font-size:.65rem;font-weight:700;padding:.1rem .4rem;border-radius:99px;}
+
+    .db-sidebar-footer{margin-top:auto;padding-top:1.5rem;border-top:1px solid var(--border);}
+
+    /* ── Main ─────────────────────────── */
+    .db-main{flex:1;padding:2rem;min-width:0;overflow-x:hidden;}
+    @media(max-width:640px){.db-main{padding:1rem;padding-bottom:80px;}}
+
+    /* ── Top bar ─────────────────────────── */
+    .db-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;gap:1rem;flex-wrap:wrap;}
+    .db-page-title{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;}
+    .db-topbar-right{display:flex;align-items:center;gap:.75rem;}
+    .db-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--blue-bright),var(--purple));display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;cursor:pointer;position:relative;overflow:hidden;flex-shrink:0;}
+    .db-avatar img{width:100%;height:100%;object-fit:cover;}
+    .db-notif-btn{width:38px;height:38px;border-radius:10px;background:var(--navy-card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1rem;position:relative;cursor:pointer;}
+    .db-notif-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--orange-light);border-radius:50%;border:2px solid var(--navy-mid);}
+    .db-greeting{font-size:.875rem;color:var(--grey-300);}
+
+    /* ── Cards ─────────────────────────── */
+    .db-card{background:var(--navy-card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:1.5rem;}
+    .db-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;}
+    .db-card-title{font-size:.9rem;font-weight:700;display:flex;align-items:center;gap:.5rem;}
+
+    /* ── Stats grid ─────────────────────── */
+    .db-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-bottom:1.5rem;}
+    .db-stat{background:var(--navy-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;position:relative;overflow:hidden;}
+    .db-stat::before{content:'';position:absolute;top:-30px;right:-30px;width:80px;height:80px;border-radius:50%;opacity:.15;}
+    .db-stat.blue::before{background:var(--blue-bright);}
+    .db-stat.green::before{background:var(--green-light);}
+    .db-stat.purple::before{background:var(--purple-light);}
+    .db-stat.orange::before{background:var(--orange-light);}
+    .db-stat.cyan::before{background:var(--cyan-light);}
+    .db-stat-icon{font-size:1.4rem;margin-bottom:.75rem;}
+    .db-stat-val{font-size:1.8rem;font-weight:800;letter-spacing:-.03em;line-height:1;}
+    .db-stat-label{font-size:.75rem;color:var(--grey-400);margin-top:.35rem;}
+    .db-stat-trend{font-size:.72rem;font-weight:600;margin-top:.5rem;}
+    .db-stat-trend.up{color:var(--green-light);}
+    .db-stat-trend.down{color:#f87171;}
+
+    /* ── Progress bar ─────────────────────── */
+    .db-progress{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;}
+    .db-progress-bar{height:100%;border-radius:3px;transition:width .8s cubic-bezier(.4,0,.2,1);}
+
+    /* ── Tabs ─────────────────────────── */
+    .db-tabs{display:flex;gap:.25rem;background:rgba(255,255,255,.05);border-radius:var(--radius);padding:.25rem;margin-bottom:1.5rem;overflow-x:auto;scrollbar-width:none;}
+    .db-tabs::-webkit-scrollbar{display:none;}
+    .db-tab{padding:.5rem 1rem;border-radius:8px;font-size:.82rem;font-weight:600;color:var(--grey-400);cursor:pointer;border:none;background:none;white-space:nowrap;transition:all .2s;}
+    .db-tab.active{background:var(--blue-bright);color:#fff;box-shadow:0 2px 12px rgba(37,99,235,.4);}
+
+    /* ── Panels ─────────────────────────── */
+    .db-panel{display:none;}
+    .db-panel.active{display:block;}
+
+    /* ── Course cards ─────────────────────── */
+    .course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;}
+    .course-card{background:var(--navy-card);border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;cursor:pointer;transition:all .25s;}
+    .course-card:hover{border-color:var(--blue-glow);transform:translateY(-2px);box-shadow:0 8px 30px rgba(37,99,235,.2);}
+    .course-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;}
+    .course-progress-overlay{position:absolute;bottom:0;left:0;right:0;height:4px;background:rgba(0,0,0,.3);}
+    .course-progress-fill{height:100%;background:linear-gradient(90deg,var(--blue-bright),var(--purple-light));}
+    .course-body{padding:1.25rem;}
+    .course-tag{display:inline-flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:.2rem .6rem;border-radius:99px;margin-bottom:.625rem;}
+    .course-tag.theory{background:rgba(37,99,235,.18);color:var(--blue-glow);}
+    .course-tag.practice{background:var(--green-bg);color:var(--green-light);}
+    .course-tag.exam{background:var(--orange-bg);color:var(--orange-light);}
+    .course-tag.safety{background:var(--purple-bg);color:var(--purple-light);}
+    .course-title{font-size:.95rem;font-weight:700;margin-bottom:.375rem;line-height:1.3;}
+    .course-meta{font-size:.75rem;color:var(--grey-400);display:flex;gap:.875rem;flex-wrap:wrap;}
+    .course-pct{font-size:.75rem;font-weight:600;color:var(--grey-300);}
+
+    /* ── Lesson detail ─────────────────────── */
+    .lesson-detail{display:none;}
+    .lesson-detail.active{display:block;}
+    .lesson-chapter{background:var(--navy-card);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:.875rem;overflow:hidden;}
+    .lesson-chapter-head{display:flex;align-items:center;gap:.875rem;padding:1rem 1.25rem;cursor:pointer;}
+    .lesson-chapter-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+    .lesson-chapter-body{padding:0 1.25rem 1.25rem;}
+    .lesson-item{display:flex;align-items:center;gap:.75rem;padding:.625rem .875rem;border-radius:var(--radius);cursor:pointer;transition:background .2s;}
+    .lesson-item:hover{background:var(--navy-hover);}
+    .lesson-item-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0;}
+    .lesson-item-done{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.6rem;}
+    .lesson-item-done.done{background:var(--green);border-color:var(--green);color:#fff;}
+
+    /* ── Evaluation ─────────────────────── */
+    .eval-question-card{background:var(--navy-card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:2rem;}
+    .eval-question-num{font-size:.75rem;color:var(--grey-400);margin-bottom:.75rem;font-weight:600;}
+    .eval-question-text{font-size:1.05rem;font-weight:600;margin-bottom:1.5rem;line-height:1.5;}
+    .eval-options{display:flex;flex-direction:column;gap:.625rem;}
+    .eval-option{padding:.875rem 1.1rem;border:1.5px solid var(--border);border-radius:var(--radius-lg);cursor:pointer;transition:all .2s;font-size:.875rem;display:flex;align-items:center;gap:.75rem;}
+    .eval-option:hover{border-color:rgba(37,99,235,.5);background:rgba(37,99,235,.06);}
+    .eval-option.selected{border-color:var(--blue-bright);background:rgba(37,99,235,.12);}
+    .eval-option.correct{border-color:var(--green-light);background:var(--green-bg);}
+    .eval-option.wrong{border-color:#f87171;background:rgba(239,68,68,.1);}
+    .eval-option-letter{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;flex-shrink:0;}
+    .eval-timer{font-size:2rem;font-weight:800;color:var(--blue-glow);font-variant-numeric:tabular-nums;}
+    .score-ring{width:120px;height:120px;position:relative;margin:0 auto;}
+    .score-ring svg{transform:rotate(-90deg);}
+    .score-ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+    .score-ring-val{font-size:1.8rem;font-weight:800;line-height:1;}
+    .score-ring-denom{font-size:.75rem;color:var(--grey-400);}
+
+    /* ── Profile ─────────────────────────── */
+    .profile-avatar-wrap{position:relative;width:96px;height:96px;cursor:pointer;}
+    .profile-avatar{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--blue-bright),var(--purple));display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;overflow:hidden;border:3px solid var(--border-bright);}
+    .profile-avatar img{width:100%;height:100%;object-fit:cover;}
+    .profile-avatar-edit{position:absolute;bottom:0;right:0;width:28px;height:28px;border-radius:50%;background:var(--blue-bright);border:2px solid var(--navy-mid);display:flex;align-items:center;justify-content:center;font-size:.75rem;}
+    .profile-input-group{display:grid;grid-template-columns:1fr 1fr;gap:.875rem;}
+    @media(max-width:500px){.profile-input-group{grid-template-columns:1fr;}}
+    .db-input{width:100%;background:rgba(255,255,255,.05);border:1.5px solid var(--border);border-radius:var(--radius);padding:.75rem 1rem;font-family:var(--font);font-size:.875rem;color:var(--white);transition:border-color .2s;}
+    .db-input:focus{outline:none;border-color:var(--blue-bright);background:rgba(37,99,235,.06);}
+    .db-label{font-size:.78rem;font-weight:600;color:var(--grey-300);margin-bottom:.4rem;display:block;}
+
+    /* Verify badge */
+    .verify-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;padding:.2rem .6rem;border-radius:99px;}
+    .verify-badge.verified{background:var(--green-bg);color:var(--green-light);}
+    .verify-badge.unverified{background:var(--orange-bg);color:var(--orange-light);}
+
+    /* OTP input */
+    .otp-wrap{display:flex;gap:.5rem;justify-content:center;}
+    .otp-digit{width:44px;height:52px;border-radius:var(--radius);border:2px solid var(--border);background:rgba(255,255,255,.05);text-align:center;font-size:1.4rem;font-weight:700;font-family:var(--font);color:var(--white);transition:border-color .2s;}
+    .otp-digit:focus{outline:none;border-color:var(--blue-bright);}
+
+    /* ── Badges / achievements ─────────────── */
+    .badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.875rem;}
+    .badge-item{background:var(--navy-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem;text-align:center;transition:all .2s;}
+    .badge-item.earned{border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.06);}
+    .badge-icon{font-size:2rem;margin-bottom:.5rem;}
+    .badge-name{font-size:.72rem;font-weight:700;margin-bottom:.2rem;}
+    .badge-desc{font-size:.65rem;color:var(--grey-400);}
+    .badge-item.locked{opacity:.4;filter:grayscale(1);}
+
+    /* ── Countdown ─────────────────────── */
+    .countdown-tiles{display:flex;gap:.625rem;flex-wrap:wrap;}
+    .countdown-tile{background:rgba(37,99,235,.12);border:1px solid rgba(37,99,235,.25);border-radius:var(--radius-lg);padding:.875rem 1.1rem;text-align:center;min-width:64px;}
+    .countdown-val{font-size:1.7rem;font-weight:800;letter-spacing:-.03em;color:var(--blue-glow);font-variant-numeric:tabular-nums;}
+    .countdown-lbl{font-size:.65rem;color:var(--grey-400);text-transform:uppercase;letter-spacing:.06em;}
+
+    /* ── Btn ─────────────────────────── */
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.625rem 1.25rem;border-radius:var(--radius);font-family:var(--font);font-size:.875rem;font-weight:600;border:none;cursor:pointer;transition:all .2s;}
+    .btn-primary{background:var(--blue-bright);color:#fff;}
+    .btn-primary:hover{background:#1d4ed8;transform:translateY(-1px);box-shadow:0 4px 16px rgba(37,99,235,.4);}
+    .btn-outline{background:transparent;color:var(--white);border:1.5px solid var(--border-bright);}
+    .btn-outline:hover{background:var(--navy-hover);border-color:var(--blue-glow);}
+    .btn-success{background:var(--green);color:#fff;}
+    .btn-success:hover{background:#047857;}
+    .btn-sm{padding:.4rem .875rem;font-size:.8rem;}
+    .btn-lg{padding:.875rem 1.75rem;font-size:.95rem;}
+
+    /* ── Alerts ─────────────────────────── */
+    .alert{display:flex;align-items:flex-start;gap:.75rem;padding:.875rem 1rem;border-radius:var(--radius-lg);font-size:.82rem;margin-bottom:1rem;}
+    .alert-info{background:rgba(37,99,235,.12);border:1px solid rgba(37,99,235,.25);}
+    .alert-warn{background:var(--orange-bg);border:1px solid rgba(234,88,12,.25);}
+    .alert-success{background:var(--green-bg);border:1px solid rgba(5,150,105,.25);}
+
+    /* ── Timeline ─────────────────────────── */
+    .timeline{display:flex;flex-direction:column;gap:.875rem;}
+    .timeline-item{display:flex;gap:.875rem;}
+    .timeline-dot{width:10px;height:10px;border-radius:50%;background:var(--border);flex-shrink:0;margin-top:.35rem;position:relative;}
+    .timeline-dot::after{content:'';position:absolute;top:10px;left:4px;width:2px;height:calc(100% + .875rem);background:var(--border);}
+    .timeline-item:last-child .timeline-dot::after{display:none;}
+    .timeline-dot.done{background:var(--green-light);}
+    .timeline-dot.active{background:var(--blue-glow);box-shadow:0 0 8px var(--blue-glow);}
+
+    /* ── Mobile bottom nav ─────────────────── */
+    .db-mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--navy-mid);border-top:1px solid var(--border);padding:.5rem 0 calc(.5rem + env(safe-area-inset-bottom));z-index:200;align-items:center;justify-content:space-around;}
+    @media(max-width:640px){.db-mobile-nav{display:flex;}}
+    .db-mobile-btn{display:flex;flex-direction:column;align-items:center;gap:.2rem;font-size:.6rem;color:var(--grey-400);cursor:pointer;padding:.25rem .5rem;border-radius:8px;transition:color .2s;border:none;background:none;}
+    .db-mobile-btn.active{color:var(--blue-glow);}
+    .db-mobile-btn-icon{font-size:1.25rem;}
+
+    /* ── Scrollbar ─────────────────────────── */
+    ::-webkit-scrollbar{width:5px;height:5px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:99px;}
+
+    /* ── Modal ─────────────────────────── */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem;}
+    .modal-overlay.open{display:flex;}
+    .modal{background:var(--navy-card);border:1px solid var(--border-bright);border-radius:var(--radius-xl);width:100%;max-width:420px;padding:2rem;}
+    .modal-title{font-size:1.1rem;font-weight:800;margin-bottom:1.5rem;}
+    .modal-close{float:right;background:none;border:none;color:var(--grey-400);font-size:1.2rem;cursor:pointer;margin-top:-.25rem;}
+
+    /* ── Misc ─────────────────────────── */
+    .divider{height:1px;background:var(--border);margin:1.5rem 0;}
+    .tag{display:inline-flex;align-items:center;gap:.3rem;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:.2rem .625rem;border-radius:99px;}
+    .tag-blue{background:rgba(37,99,235,.18);color:var(--blue-glow);}
+    .tag-green{background:var(--green-bg);color:var(--green-light);}
+    .tag-orange{background:var(--orange-bg);color:var(--orange-light);}
+    .tag-purple{background:var(--purple-bg);color:var(--purple-light);}
+    .text-muted{color:var(--grey-400);}
+    .text-sm{font-size:.82rem;}
+    .fw-bold{font-weight:700;}
+    .flex{display:flex;}
+    .items-center{align-items:center;}
+    .justify-between{justify-content:space-between;}
+    .gap-1{gap:.5rem;}.gap-2{gap:.875rem;}.gap-3{gap:1.25rem;}
+    .mt-1{margin-top:.5rem;}.mt-2{margin-top:.875rem;}.mt-3{margin-top:1.25rem;}
+    .mb-1{margin-bottom:.5rem;}.mb-2{margin-bottom:.875rem;}.mb-3{margin-bottom:1.25rem;}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    @media(max-width:640px){.grid-2{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+<div class="db-wrap">
+  <!-- ══════ SIDEBAR ════════════════════════════════════════════ -->
+  <aside class="db-sidebar">
+    <div class="db-logo">
+      <img src="../images/logo-mark.svg" alt="DriveEU">
+      <div class="db-logo-text">Drive<span>EU</span></div>
+    </div>
+
+    <div class="db-section-title">Principal</div>
+    <button class="db-nav-item active" onclick="showPanel('home',this)">
+      <span class="db-nav-icon">🏠</span>
+      <span class="db-nav-label">Tableau de bord</span>
+    </button>
+    <button class="db-nav-item" onclick="showPanel('courses',this)">
+      <span class="db-nav-icon">📚</span>
+      <span class="db-nav-label">Cours de conduite</span>
+    </button>
+    <button class="db-nav-item" onclick="showPanel('eval',this)">
+      <span class="db-nav-icon">🎯</span>
+      <span class="db-nav-label">Évaluations</span>
+      <span class="db-nav-badge">3</span>
+    </button>
+    <button class="db-nav-item" onclick="showPanel('results',this)">
+      <span class="db-nav-icon">📊</span>
+      <span class="db-nav-label">Mes résultats</span>
+    </button>
+
+    <div class="db-section-title">Mon dossier</div>
+    <button class="db-nav-item" onclick="showPanel('dossier',this)">
+      <span class="db-nav-icon">📁</span>
+      <span class="db-nav-label">Mon dossier</span>
+    </button>
+    <button class="db-nav-item" onclick="showPanel('agenda',this)">
+      <span class="db-nav-icon">📅</span>
+      <span class="db-nav-label">Agenda</span>
+    </button>
+    <button class="db-nav-item" onclick="showPanel('abonnement',this)">
+      <span class="db-nav-icon">💳</span>
+      <span class="db-nav-label">Abonnement</span>
+    </button>
+
+    <div class="db-section-title">Compte</div>
+    <button class="db-nav-item" onclick="showPanel('profile',this)">
+      <span class="db-nav-icon">👤</span>
+      <span class="db-nav-label">Mon profil</span>
+    </button>
+    <button class="db-nav-item" onclick="showPanel('support',this)">
+      <span class="db-nav-icon">💬</span>
+      <span class="db-nav-label">Support</span>
+    </button>
+
+    <div class="db-sidebar-footer">
+      <button class="db-nav-item" style="color:#f87171;" onclick="logout()">
+        <span class="db-nav-icon">🚪</span>
+        <span class="db-nav-label">Déconnexion</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ══════ MAIN ════════════════════════════════════════════ -->
+  <main class="db-main">
+    <!-- Top bar -->
+    <div class="db-topbar">
+      <div>
+        <div class="db-greeting" id="greeting">Bonjour 👋</div>
+        <div class="db-page-title" id="pageTitle">Tableau de bord</div>
+      </div>
+      <div class="db-topbar-right">
+        <div class="db-notif-btn" onclick="toggleNotif()">🔔<div class="db-notif-dot"></div></div>
+        <div class="db-avatar" onclick="showPanel('profile',null)" id="topAvatar">J</div>
+      </div>
+    </div>
+
+    <!-- ══ PANEL: HOME ══════════════════════════════════════ -->
+    <div class="db-panel active" id="panel-home">
+      <!-- Alert -->
+      <div class="alert alert-warn mb-3" id="verifyAlert">
+        <span>⚠️</span>
+        <div><strong>Vérification requise</strong> — Confirmez votre email et téléphone pour débloquer toutes les fonctionnalités. <button class="btn btn-sm" style="background:var(--orange);color:#fff;margin-top:.375rem;" onclick="showPanel('profile',null);openVerifyTab()">Vérifier maintenant →</button></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="db-stats">
+        <div class="db-stat blue">
+          <div class="db-stat-icon">📖</div>
+          <div class="db-stat-val" id="statLessons">12</div>
+          <div class="db-stat-label">Leçons terminées</div>
+          <div class="db-stat-trend up">↑ +3 cette semaine</div>
+        </div>
+        <div class="db-stat green">
+          <div class="db-stat-icon">🎯</div>
+          <div class="db-stat-val" id="statScore">14.5</div>
+          <div class="db-stat-label">Moyenne /20</div>
+          <div class="db-stat-trend up">↑ +1.2 pts</div>
+        </div>
+        <div class="db-stat purple">
+          <div class="db-stat-icon">⏱️</div>
+          <div class="db-stat-val">8h</div>
+          <div class="db-stat-label">Temps de formation</div>
+          <div class="db-stat-trend up">↑ +45min</div>
+        </div>
+        <div class="db-stat orange">
+          <div class="db-stat-icon">🔥</div>
+          <div class="db-stat-val" id="statStreak">7</div>
+          <div class="db-stat-label">Jours consécutifs</div>
+          <div class="db-stat-trend up">🔥 En feu !</div>
+        </div>
+        <div class="db-stat cyan">
+          <div class="db-stat-icon">✅</div>
+          <div class="db-stat-val">73%</div>
+          <div class="db-stat-label">Progression globale</div>
+          <div class="db-stat-trend up">↑ Programme avancé</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Progress -->
+        <div class="db-card">
+          <div class="db-card-header">
+            <div class="db-card-title">📈 Ma progression</div>
+            <span class="tag tag-blue">73%</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-sm">Théorie & Code</span><span class="text-sm fw-bold" style="color:var(--blue-glow)">85%</span></div>
+              <div class="db-progress"><div class="db-progress-bar" style="width:85%;background:linear-gradient(90deg,var(--blue-bright),var(--purple-light));"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-sm">Signalisation</span><span class="text-sm fw-bold" style="color:var(--green-light)">70%</span></div>
+              <div class="db-progress"><div class="db-progress-bar" style="width:70%;background:linear-gradient(90deg,var(--green),var(--green-light));"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-sm">Sécurité routière</span><span class="text-sm fw-bold" style="color:var(--orange-light)">60%</span></div>
+              <div class="db-progress"><div class="db-progress-bar" style="width:60%;background:linear-gradient(90deg,var(--orange),var(--orange-light));"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-sm">Conduite pratique</span><span class="text-sm fw-bold" style="color:var(--purple-light)">45%</span></div>
+              <div class="db-progress"><div class="db-progress-bar" style="width:45%;background:linear-gradient(90deg,var(--purple),var(--purple-light));"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-sm">Premiers secours</span><span class="text-sm fw-bold" style="color:var(--cyan-light)">30%</span></div>
+              <div class="db-progress"><div class="db-progress-bar" style="width:30%;background:linear-gradient(90deg,var(--cyan),var(--cyan-light));"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Countdown exam -->
+        <div class="db-card">
+          <div class="db-card-header">
+            <div class="db-card-title">⏳ Examen dans</div>
+            <button class="btn btn-sm btn-outline" onclick="openModal('modalExam')">Modifier</button>
+          </div>
+          <div class="countdown-tiles" id="countdown">
+            <div class="countdown-tile"><div class="countdown-val" id="cd-j">--</div><div class="countdown-lbl">Jours</div></div>
+            <div class="countdown-tile"><div class="countdown-val" id="cd-h">--</div><div class="countdown-lbl">Heures</div></div>
+            <div class="countdown-tile"><div class="countdown-val" id="cd-m">--</div><div class="countdown-lbl">Min</div></div>
+            <div class="countdown-tile"><div class="countdown-val" id="cd-s">--</div><div class="countdown-lbl">Sec</div></div>
+          </div>
+          <div class="mt-3" style="font-size:.8rem;color:var(--grey-400);">Date prévue : <strong style="color:var(--white)">15 juillet 2025</strong></div>
+          <div class="mt-2">
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showPanel('eval',null)">🎯 Lancer une simulation</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent activity -->
+      <div class="db-card mt-3">
+        <div class="db-card-header">
+          <div class="db-card-title">⚡ Activité récente</div>
+          <button class="btn btn-sm btn-outline" onclick="showPanel('results',null)">Tout voir</button>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot done"></div>
+            <div><div class="text-sm fw-bold">Simulation terminée</div><div class="text-sm text-muted">Score : <span style="color:var(--green-light);font-weight:700">16/20</span> — il y a 2h</div></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot done"></div>
+            <div><div class="text-sm fw-bold">Leçon 8 — Signalisation urbaine</div><div class="text-sm text-muted">Complétée en 18 min — hier</div></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot active"></div>
+            <div><div class="text-sm fw-bold">Leçon 9 — Priorités à l'intersection</div><div class="text-sm text-muted">En cours — 60% complété</div></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div><div class="text-sm fw-bold">Simulation #4</div><div class="text-sm text-muted">À venir — recommandée</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <div class="db-card mt-3">
+        <div class="db-card-header">
+          <div class="db-card-title">🏅 Mes badges</div>
+          <span class="tag tag-blue">3/12</span>
+        </div>
+        <div class="badges-grid">
+          <div class="badge-item earned"><div class="badge-icon">🚀</div><div class="badge-name">Premier pas</div><div class="badge-desc">Première leçon terminée</div></div>
+          <div class="badge-item earned"><div class="badge-icon">🔥</div><div class="badge-name">7 jours</div><div class="badge-desc">Série de 7 jours</div></div>
+          <div class="badge-item earned"><div class="badge-icon">🎯</div><div class="badge-name">15/20</div><div class="badge-desc">Score ≥15 à une éval</div></div>
+          <div class="badge-item locked"><div class="badge-icon">⭐</div><div class="badge-name">Expert</div><div class="badge-desc">Toutes leçons 100%</div></div>
+          <div class="badge-item locked"><div class="badge-icon">🏆</div><div class="badge-name">Champion</div><div class="badge-desc">10 simulations 18+</div></div>
+          <div class="badge-item locked"><div class="badge-icon">💎</div><div class="badge-name">Diamant</div><div class="badge-desc">30 jours consécutifs</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PANEL: COURSES ════════════════════════════════════ -->
+    <div class="db-panel" id="panel-courses">
+      <div class="db-tabs" id="courseTabs">
+        <button class="db-tab active" onclick="showCourseTab('all',this)">Tout (6)</button>
+        <button class="db-tab" onclick="showCourseTab('theory',this)">📘 Théorie</button>
+        <button class="db-tab" onclick="showCourseTab('signs',this)">🚦 Signalisation</button>
+        <button class="db-tab" onclick="showCourseTab('safety',this)">🛡️ Sécurité</button>
+        <button class="db-tab" onclick="showCourseTab('practice',this)">🚗 Pratique</button>
+        <button class="db-tab" onclick="showCourseTab('aid',this)">🩹 Secourisme</button>
+      </div>
+
+      <!-- Course list -->
+      <div class="course-grid" id="courseList"></div>
+
+      <!-- Lesson detail (hidden until course selected) -->
+      <div class="lesson-detail" id="lessonDetail">
+        <button class="btn btn-outline mb-3" onclick="closeLessonDetail()">← Retour aux cours</button>
+        <div class="db-card mb-3" id="lessonHeader"></div>
+        <div id="lessonChapters"></div>
+      </div>
+    </div>
+
+    <!-- ══ PANEL: EVAL ════════════════════════════════════ -->
+    <div class="db-panel" id="panel-eval">
+      <div id="evalHome">
+        <div class="alert alert-info mb-3">
+          <span>💡</span>
+          <div>Les évaluations sont notées sur <strong>20 points</strong>. 40 questions tirées aléatoirement. Durée : 40 minutes. Score minimal requis : <strong>14/20</strong>.</div>
+        </div>
+        <div class="grid-2 mb-3">
+          <div class="db-card" style="border:2px solid rgba(37,99,235,.3);background:rgba(37,99,235,.06);">
+            <div style="font-size:2.5rem;margin-bottom:.75rem;">🎯</div>
+            <div style="font-size:1rem;font-weight:800;margin-bottom:.5rem;">Simulation complète</div>
+            <div class="text-sm text-muted mb-3">40 questions · 40 min · Conditions réelles</div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="startEval('full')">Démarrer →</button>
+          </div>
+          <div class="db-card">
+            <div style="font-size:2.5rem;margin-bottom:.75rem;">⚡</div>
+            <div style="font-size:1rem;font-weight:800;margin-bottom:.5rem;">Quiz rapide</div>
+            <div class="text-sm text-muted mb-3">10 questions · 10 min · Par thème</div>
+            <button class="btn btn-outline" style="width:100%;justify-content:center;" onclick="startEval('quick')">Démarrer →</button>
+          </div>
+        </div>
+        <!-- Previous results -->
+        <div class="db-card">
+          <div class="db-card-header">
+            <div class="db-card-title">📊 Mes derniers résultats</div>
+          </div>
+          <div id="evalHistory"></div>
+        </div>
+      </div>
+
+      <!-- Eval in progress -->
+      <div id="evalSession" style="display:none;">
+        <div class="flex justify-between items-center mb-3" style="flex-wrap:wrap;gap:.75rem;">
+          <div class="text-sm text-muted">Question <strong id="evalQNum">1</strong>/<span id="evalQTotal">40</span></div>
+          <div class="eval-timer" id="evalTimer">40:00</div>
+          <button class="btn btn-sm" style="background:#ef4444;color:#fff;" onclick="endEval(true)">Terminer</button>
+        </div>
+        <div class="db-progress mb-3"><div class="db-progress-bar" id="evalProgressBar" style="width:0%;background:linear-gradient(90deg,var(--blue-bright),var(--purple-light));"></div></div>
+        <div class="eval-question-card" id="evalQuestionCard"></div>
+        <div class="flex gap-2 mt-3" style="justify-content:flex-end;">
+          <button class="btn btn-outline" id="evalPrevBtn" onclick="evalNav(-1)" disabled>← Préc.</button>
+          <button class="btn btn-primary" id="evalNextBtn" onclick="evalNav(1)">Suivant →</button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="evalResults" style="display:none;"></div>
+    </div>
+
+    <!-- ══ PANEL: RESULTS ════════════════════════════════════ -->
+    <div class="db-panel" id="panel-results">
+      <div class="db-card mb-3">
+        <div class="db-card-header">
+          <div class="db-card-title">📈 Évolution de mes scores</div>
+        </div>
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap;" id="scoreChart"></div>
+      </div>
+      <div class="db-card">
+        <div class="db-card-header">
+          <div class="db-card-title">📋 Historique complet</div>
+        </div>
+        <div id="fullHistory"></div>
+      </div>
+    </div>
+
+    <!-- ══ PANEL: DOSSIER ════════════════════════════════════ -->
+    <div class="db-panel" id="panel-dossier">
+      <div class="alert alert-info mb-3">
+        <span>📁</span>
+        <div>Déposez ici vos documents officiels (CNI, justificatif de domicile, photos d'identité). Vos documents sont chiffrés et sécurisés.</div>
+      </div>
+      <div class="course-grid">
+        <div class="db-card" style="text-align:center;cursor:pointer;border-style:dashed;" onclick="triggerUpload('id')">
+          <div style="font-size:2.5rem;margin-bottom:.75rem;">🪪</div>
+          <div class="fw-bold mb-1">Pièce d'identité</div>
+          <div class="text-sm text-muted">CNI ou passeport</div>
+          <div class="tag tag-orange mt-2">Non fourni</div>
+        </div>
+        <div class="db-card" style="text-align:center;cursor:pointer;border-style:dashed;" onclick="triggerUpload('address')">
+          <div style="font-size:2.5rem;margin-bottom:.75rem;">🏠</div>
+          <div class="fw-bold mb-1">Justificatif de domicile</div>
+          <div class="text-sm text-muted">Facture de moins de 3 mois</div>
+          <div class="tag tag-orange mt-2">Non fourni</div>
+        </div>
+        <div class="db-card" style="text-align:center;cursor:pointer;">
+          <div style="font-size:2.5rem;margin-bottom:.75rem;">📸</div>
+          <div class="fw-bold mb-1">Photos d'identité</div>
+          <div class="text-sm text-muted">Format réglementaire</div>
+          <div class="tag tag-green mt-2">✓ Fourni</div>
+        </div>
+        <div class="db-card" style="text-align:center;cursor:pointer;border-style:dashed;" onclick="triggerUpload('medical')">
+          <div style="font-size:2.5rem;margin-bottom:.75rem;">🏥</div>
+          <div class="fw-bold mb-1">Certificat médical</div>
+          <div class="text-sm text-muted">Visite médicale</div>
+          <div class="tag tag-orange mt-2">Non fourni</div>
+        </div>
+      </div>
+      <input type="file" id="docUpload" style="display:none;" accept=".pdf,.jpg,.jpeg,.png">
+    </div>
+
+    <!-- ══ PANEL: AGENDA ════════════════════════════════════ -->
+    <div class="db-panel" id="panel-agenda">
+      <div class="db-card">
+        <div class="db-card-header">
+          <div class="db-card-title">📅 Prochaines échéances</div>
+          <button class="btn btn-sm btn-primary" onclick="openModal('modalRdv')">+ Ajouter</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.75rem;" id="agendaList">
+          <div class="db-card" style="background:rgba(37,99,235,.08);border-color:rgba(37,99,235,.25);">
+            <div class="flex justify-between items-center">
+              <div><span class="tag tag-blue mb-1">Code</span><div class="fw-bold">Examen théorique</div><div class="text-sm text-muted">📍 Paris 15e • 09h00</div></div>
+              <div style="text-align:center;"><div style="font-size:1.5rem;font-weight:800;color:var(--blue-glow);">15</div><div style="font-size:.7rem;color:var(--grey-400);">Juil</div></div>
+            </div>
+          </div>
+          <div class="db-card">
+            <div class="flex justify-between items-center">
+              <div><span class="tag tag-green mb-1">Pratique</span><div class="fw-bold">Leçon de conduite #3</div><div class="text-sm text-muted">📍 Auto-école Europa • 14h00</div></div>
+              <div style="text-align:center;"><div style="font-size:1.5rem;font-weight:800;color:var(--white);">22</div><div style="font-size:.7rem;color:var(--grey-400);">Juin</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PANEL: ABONNEMENT ════════════════════════════════ -->
+    <div class="db-panel" id="panel-abonnement">
+      <div class="db-card mb-3" style="background:linear-gradient(135deg,rgba(37,99,235,.2),rgba(124,58,237,.15));border-color:rgba(37,99,235,.35);">
+        <div class="flex justify-between items-center flex-wrap gap-2">
+          <div>
+            <div class="tag tag-blue mb-2">✨ Formule Premium</div>
+            <div style="font-size:1.5rem;font-weight:800;">29€ <span style="font-size:.9rem;font-weight:400;color:var(--grey-300);">/ mois</span></div>
+            <div class="text-sm text-muted mt-1">Prochain renouvellement : 15 juillet 2025</div>
+          </div>
+          <button class="btn btn-outline">Gérer →</button>
+        </div>
+      </div>
+      <div class="db-card">
+        <div class="db-card-title mb-3">✅ Fonctionnalités incluses</div>
+        <div style="display:flex;flex-direction:column;gap:.625rem;">
+          <div class="flex gap-2 items-center text-sm"><span style="color:var(--green-light)">✓</span> Cours de conduite complets (6 modules)</div>
+          <div class="flex gap-2 items-center text-sm"><span style="color:var(--green-light)">✓</span> Simulations illimitées</div>
+          <div class="flex gap-2 items-center text-sm"><span style="color:var(--green-light)">✓</span> Suivi IA personnalisé</div>
+          <div class="flex gap-2 items-center text-sm"><span style="color:var(--green-light)">✓</span> Accès à 27 pays UE</div>
+          <div class="flex gap-2 items-center text-sm"><span style="color:var(--green-light)">✓</span> Support prioritaire</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PANEL: PROFILE ════════════════════════════════════ -->
+    <div class="db-panel" id="panel-profile">
+      <div class="db-tabs" id="profileTabs">
+        <button class="db-tab active" onclick="showProfileTab('info',this)">👤 Informations</button>
+        <button class="db-tab" onclick="showProfileTab('verify',this)" id="verifyTab">🔐 Vérification</button>
+        <button class="db-tab" onclick="showProfileTab('security',this)">🔒 Sécurité</button>
+        <button class="db-tab" onclick="showProfileTab('notifs',this)">🔔 Notifications</button>
+      </div>
+
+      <!-- Info tab -->
+      <div id="profile-info">
+        <div class="db-card mb-3">
+          <div class="db-card-title mb-3">Photo de profil</div>
+          <div class="flex items-center gap-3" style="flex-wrap:wrap;">
+            <div class="profile-avatar-wrap" onclick="triggerAvatarUpload()">
+              <div class="profile-avatar" id="profileAvatar">J</div>
+              <div class="profile-avatar-edit">✏️</div>
+            </div>
+            <div>
+              <div class="text-sm fw-bold mb-1">Changer la photo</div>
+              <div class="text-sm text-muted mb-2">JPG, PNG · Max 5 Mo</div>
+              <button class="btn btn-sm btn-outline" onclick="triggerAvatarUpload()">📤 Télécharger</button>
+              <input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(this)">
+            </div>
+          </div>
+        </div>
+        <div class="db-card mb-3">
+          <div class="db-card-title mb-3">Informations personnelles</div>
+          <div class="profile-input-group mb-2">
+            <div><label class="db-label">Prénom</label><input class="db-input" id="profFirstname" value="Jean" placeholder="Prénom"></div>
+            <div><label class="db-label">Nom</label><input class="db-input" id="profLastname" value="Dupont" placeholder="Nom"></div>
+          </div>
+          <div class="profile-input-group mb-2">
+            <div>
+              <label class="db-label">Email <span class="verify-badge unverified" id="emailBadge">⚠ Non vérifié</span></label>
+              <input class="db-input" id="profEmail" value="jean.dupont@email.com" placeholder="Email">
+            </div>
+            <div>
+              <label class="db-label">Téléphone <span class="verify-badge unverified" id="phoneBadge">⚠ Non vérifié</span></label>
+              <input class="db-input" id="profPhone" value="+33 6 12 34 56 78" placeholder="Téléphone">
+            </div>
+          </div>
+          <div class="mb-2">
+            <label class="db-label">Date de naissance</label>
+            <input class="db-input" type="date" id="profDob" value="1995-06-15">
+          </div>
+          <div class="mb-3">
+            <label class="db-label">Nationalité</label>
+            <select class="db-input" id="profNat">
+              <option value="fr" selected>🇫🇷 Française</option>
+              <option value="be">🇧🇪 Belge</option>
+              <option value="de">🇩🇪 Allemande</option>
+              <option value="es">🇪🇸 Espagnole</option>
+              <option value="it">🇮🇹 Italienne</option>
+              <option value="other">Autre</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="saveProfile()">💾 Enregistrer les modifications</button>
+        </div>
+      </div>
+
+      <!-- Verify tab -->
+      <div id="profile-verify" style="display:none;">
+        <div class="grid-2">
+          <div class="db-card" id="emailVerifyCard">
+            <div style="font-size:2rem;margin-bottom:1rem;">📧</div>
+            <div class="fw-bold mb-1">Email</div>
+            <div class="text-sm text-muted mb-3" id="emailVerifyAddr">jean.dupont@email.com</div>
+            <div id="emailVerifyStatus">
+              <div class="verify-badge unverified mb-3">⚠ Non vérifié</div>
+              <button class="btn btn-primary" onclick="sendOTP('email')">Envoyer le code →</button>
+            </div>
+          </div>
+          <div class="db-card" id="phoneVerifyCard">
+            <div style="font-size:2rem;margin-bottom:1rem;">📱</div>
+            <div class="fw-bold mb-1">Téléphone</div>
+            <div class="text-sm text-muted mb-3" id="phoneVerifyAddr">+33 6 12 34 56 78</div>
+            <div id="phoneVerifyStatus">
+              <div class="verify-badge unverified mb-3">⚠ Non vérifié</div>
+              <button class="btn btn-primary" onclick="sendOTP('phone')">Envoyer le code →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security tab -->
+      <div id="profile-security" style="display:none;">
+        <div class="db-card mb-3">
+          <div class="db-card-title mb-3">🔑 Changer le mot de passe</div>
+          <div style="max-width:380px;display:flex;flex-direction:column;gap:.875rem;">
+            <div><label class="db-label">Mot de passe actuel</label><input class="db-input" type="password" placeholder="••••••••"></div>
+            <div><label class="db-label">Nouveau mot de passe</label><input class="db-input" type="password" placeholder="Min. 8 caractères"></div>
+            <div><label class="db-label">Confirmer</label><input class="db-input" type="password" placeholder="Répétez"></div>
+            <button class="btn btn-primary">Mettre à jour</button>
+          </div>
+        </div>
+        <div class="db-card">
+          <div class="db-card-title mb-2">🛡️ Double authentification</div>
+          <div class="text-sm text-muted mb-3">Activez la 2FA pour sécuriser votre compte.</div>
+          <button class="btn btn-outline">Activer la 2FA</button>
+        </div>
+      </div>
+
+      <!-- Notifications tab -->
+      <div id="profile-notifs" style="display:none;">
+        <div class="db-card">
+          <div class="db-card-title mb-3">🔔 Préférences de notification</div>
+          <div style="display:flex;flex-direction:column;gap:1rem;" id="notifsList">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PANEL: SUPPORT ════════════════════════════════════ -->
+    <div class="db-panel" id="panel-support">
+      <div class="db-card mb-3">
+        <div class="db-card-title mb-3">💬 Contacter le support</div>
+        <div style="display:flex;flex-direction:column;gap:.875rem;max-width:480px;">
+          <div><label class="db-label">Sujet</label><select class="db-input"><option>Problème technique</option><option>Question sur la formation</option><option>Facturation</option><option>Autre</option></select></div>
+          <div><label class="db-label">Message</label><textarea class="db-input" rows="5" placeholder="Décrivez votre problème..."></textarea></div>
+          <button class="btn btn-primary">📤 Envoyer</button>
+        </div>
+      </div>
+      <div class="db-card">
+        <div class="db-card-title mb-3">❓ FAQ rapide</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;">
+          <div class="db-card" style="cursor:pointer;padding:1rem;" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'"><strong>Comment valider mon dossier ?</strong></div>
+          <div style="display:none;padding:.875rem 1rem 1rem;background:rgba(255,255,255,.03);border-radius:var(--radius);margin-top:-4px;font-size:.85rem;color:var(--grey-300);">Vérifiez votre email et téléphone dans la section Profil, puis déposez vos documents dans Mon Dossier.</div>
+          <div class="db-card" style="cursor:pointer;padding:1rem;" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'"><strong>Combien de simulations puis-je faire ?</strong></div>
+          <div style="display:none;padding:.875rem 1rem 1rem;background:rgba(255,255,255,.03);border-radius:var(--radius);margin-top:-4px;font-size:.85rem;color:var(--grey-300);">Avec la formule Premium, les simulations sont illimitées.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Mobile nav -->
+<nav class="db-mobile-nav">
+  <button class="db-mobile-btn active" id="mob-home" onclick="showPanel('home',null,true)"><span class="db-mobile-btn-icon">🏠</span>Accueil</button>
+  <button class="db-mobile-btn" id="mob-courses" onclick="showPanel('courses',null,true)"><span class="db-mobile-btn-icon">📚</span>Cours</button>
+  <button class="db-mobile-btn" id="mob-eval" onclick="showPanel('eval',null,true)"><span class="db-mobile-btn-icon">🎯</span>Éval</button>
+  <button class="db-mobile-btn" id="mob-results" onclick="showPanel('results',null,true)"><span class="db-mobile-btn-icon">📊</span>Résultats</button>
+  <button class="db-mobile-btn" id="mob-profile" onclick="showPanel('profile',null,true)"><span class="db-mobile-btn-icon">👤</span>Profil</button>
+</nav>
+
+<!-- OTP Modal -->
+<div class="modal-overlay" id="modalOTP">
+  <div class="modal">
+    <div class="flex justify-between items-center mb-3">
+      <div class="modal-title" id="otpModalTitle">Vérification email</div>
+      <button class="modal-close" onclick="closeModal('modalOTP')">✕</button>
+    </div>
+    <div class="text-sm text-muted mb-3" id="otpModalDesc">Entrez le code à 6 chiffres envoyé à votre adresse email.</div>
+    <div class="otp-wrap mb-3">
+      <input class="otp-digit" maxlength="1" id="otp0" oninput="otpNav(0)" onkeydown="otpBack(event,0)">
+      <input class="otp-digit" maxlength="1" id="otp1" oninput="otpNav(1)" onkeydown="otpBack(event,1)">
+      <input class="otp-digit" maxlength="1" id="otp2" oninput="otpNav(2)" onkeydown="otpBack(event,2)">
+      <input class="otp-digit" maxlength="1" id="otp3" oninput="otpNav(3)" onkeydown="otpBack(event,3)">
+      <input class="otp-digit" maxlength="1" id="otp4" oninput="otpNav(4)" onkeydown="otpBack(event,4)">
+      <input class="otp-digit" maxlength="1" id="otp5" oninput="otpNav(5)" onkeydown="otpBack(event,5)">
+    </div>
+    <div class="text-sm text-muted mb-3" id="otpResend">Pas reçu ? <a href="#" style="color:var(--blue-glow)" onclick="resendOTP()">Renvoyer le code</a></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="verifyOTP()">✅ Vérifier</button>
+  </div>
+</div>
+
+<!-- Exam date modal -->
+<div class="modal-overlay" id="modalExam">
+  <div class="modal">
+    <div class="flex justify-between items-center mb-3">
+      <div class="modal-title">📅 Date d'examen</div>
+      <button class="modal-close" onclick="closeModal('modalExam')">✕</button>
+    </div>
+    <label class="db-label">Date prévue</label>
+    <input class="db-input mb-3" type="date" id="examDateInput" value="2025-07-15">
+    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="setExamDate()">Enregistrer</button>
+  </div>
+</div>
+
+<script>
+// ══ DATA ═══════════════════════════════════════════════════
+const COURSES = [
+  {id:'c1',cat:'theory',emoji:'📘',color:'#1e3a8a',title:'Théorie & Code de la route',desc:'Règles fondamentales, priorités, signalisation',lessons:12,duration:'4h30',progress:85,
+    chapters:[
+      {icon:'🚗',color:'rgba(37,99,235,.2)',title:'Le véhicule et ses équipements',lessons:[{t:'Le tableau de bord',d:'15min'},{t:'Les commandes essentielles',d:'12min'},{t:'Contrôle avant départ',d:'10min'}]},
+      {icon:'🛣️',color:'rgba(99,102,241,.2)',title:'Les règles de circulation',lessons:[{t:'Sens de circulation',d:'18min'},{t:'Voies réservées',d:'14min'},{t:'Les carrefours',d:'20min'}]},
+      {icon:'⚡',color:'rgba(234,88,12,.2)',title:'Priorités et intersections',lessons:[{t:'Priorité à droite',d:'15min'},{t:'Les stops et cédez-le-passage',d:'12min'},{t:'Ronds-points',d:'16min'}]},
+      {icon:'🏙️',color:'rgba(8,145,178,.2)',title:'Conduite en ville',lessons:[{t:'Limitations de vitesse',d:'10min'},{t:'Stationnement',d:'14min'},{t:'Piétons et cyclistes',d:'12min'}]},
+    ]
+  },
+  {id:'c2',cat:'signs',emoji:'🚦',color:'#065f46',title:'Signalisation routière',desc:'Panneaux, marquages, feux tricolores',lessons:8,duration:'2h',progress:70,
+    chapters:[
+      {icon:'🔴',color:'rgba(239,68,68,.2)',title:'Panneaux d\'interdiction',lessons:[{t:'Interdiction de passage',d:'10min'},{t:'Limitations',d:'8min'}]},
+      {icon:'🟡',color:'rgba(245,158,11,.2)',title:'Panneaux de danger',lessons:[{t:'Dangers courants',d:'12min'},{t:'Dangers spéciaux',d:'10min'}]},
+      {icon:'🔵',color:'rgba(37,99,235,.2)',title:'Panneaux d\'obligation',lessons:[{t:'Obligations de voie',d:'10min'},{t:'Limitations min.',d:'8min'}]},
+      {icon:'🟢',color:'rgba(5,150,105,.2)',title:'Panneaux de direction',lessons:[{t:'Autoroutes',d:'10min'},{t:'Agglomérations',d:'8min'}]},
+    ]
+  },
+  {id:'c3',cat:'safety',emoji:'🛡️',color:'#4c1d95',title:'Sécurité routière',desc:'Facteurs de risques, comportements dangereux',lessons:10,duration:'3h',progress:60,
+    chapters:[
+      {icon:'🍺',color:'rgba(234,88,12,.2)',title:'Alcool & drogues',lessons:[{t:'Effets sur la conduite',d:'18min'},{t:'Taux légaux en Europe',d:'12min'}]},
+      {icon:'😴',color:'rgba(124,58,237,.2)',title:'Fatigue & somnolence',lessons:[{t:'Reconnaitre les signes',d:'14min'},{t:'Pauses recommandées',d:'10min'}]},
+      {icon:'📱',color:'rgba(239,68,68,.2)',title:'Téléphone au volant',lessons:[{t:'Risques et sanctions',d:'12min'},{t:'Kit mains-libres',d:'8min'}]},
+      {icon:'🌧️',color:'rgba(8,145,178,.2)',title:'Conditions météo',lessons:[{t:'Pluie et aquaplaning',d:'14min'},{t:'Neige et verglas',d:'16min'}]},
+    ]
+  },
+  {id:'c4',cat:'practice',emoji:'🚗',color:'#1c3a5e',title:'Conduite pratique',desc:'Manœuvres, créneau, autoroute',lessons:9,duration:'3h30',progress:45,
+    chapters:[
+      {icon:'🅿️',color:'rgba(37,99,235,.2)',title:'Stationnement',lessons:[{t:'Créneau parallèle',d:'20min'},{t:'Bataille',d:'18min'},{t:'En côte',d:'15min'}]},
+      {icon:'🛣️',color:'rgba(5,150,105,.2)',title:'Autoroute',lessons:[{t:'Insertion et sortie',d:'16min'},{t:'Dépassements',d:'14min'}]},
+      {icon:'🌃',color:'rgba(124,58,237,.2)',title:'Conduite de nuit',lessons:[{t:'Éclairage et visibilité',d:'14min'},{t:'Réflexes nocturnes',d:'12min'}]},
+    ]
+  },
+  {id:'c5',cat:'aid',emoji:'🩹',color:'#7f1d1d',title:'Premiers secours',desc:'Gestes qui sauvent, comportement en cas d\'accident',lessons:6,duration:'2h',progress:30,
+    chapters:[
+      {icon:'🆘',color:'rgba(239,68,68,.2)',title:'En cas d\'accident',lessons:[{t:'Sécuriser la zone',d:'12min'},{t:'Appeler les secours',d:'10min'}]},
+      {icon:'💓',color:'rgba(219,39,119,.2)',title:'Gestes de survie',lessons:[{t:'Position latérale de sécurité',d:'14min'},{t:'Massage cardiaque',d:'16min'}]},
+      {icon:'🩹',color:'rgba(245,158,11,.2)',title:'Premiers soins',lessons:[{t:'Hémorragies',d:'12min'},{t:'Fractures et choc',d:'10min'}]},
+    ]
+  },
+  {id:'c6',cat:'exam',emoji:'🏆',color:'#713f12',title:'Préparation à l\'examen',desc:'Stratégies, révisions, mises en situation',lessons:5,duration:'1h30',progress:15,
+    chapters:[
+      {icon:'📝',color:'rgba(251,191,36,.15)',title:'Méthode d\'examen',lessons:[{t:'Comprendre les questions',d:'12min'},{t:'Gestion du temps',d:'10min'}]},
+      {icon:'🔄',color:'rgba(37,99,235,.2)',title:'Révisions ciblées',lessons:[{t:'Points fréquents',d:'20min'},{t:'Erreurs classiques',d:'18min'}]},
+    ]
+  }
+];
+
+const QUESTIONS = [
+  {q:"Quelle est la distance minimale de sécurité entre deux véhicules à 90 km/h ?",opts:["25 mètres","50 mètres","75 mètres","100 mètres"],a:1,tip:"À 90 km/h, la distance de sécurité est de 2 secondes, soit environ 50 mètres."},
+  {q:"Dans une rue en agglomération, quelle est la vitesse maximale autorisée ?",opts:["30 km/h","50 km/h","70 km/h","90 km/h"],a:1,tip:"En agglomération, la vitesse est limitée à 50 km/h sauf indication contraire."},
+  {q:"Que signifie un feu orange clignotant ?",opts:["Arrêt obligatoire","Ralentir et passer prudemment","Interdiction de tourner","Priorité aux piétons"],a:1,tip:"Un feu orange clignotant impose de ralentir et de passer avec prudence."},
+  {q:"À partir de quel taux d'alcoolémie la conduite est-elle interdite en France ?",opts:["0,2 g/L","0,5 g/L","0,8 g/L","1,0 g/L"],a:1,tip:"Le taux légal est de 0,5 g/L. Pour les jeunes conducteurs : 0,2 g/L."},
+  {q:"Quel panneau indique une priorité à droite ?",opts:["Panneau triangulaire rouge","Panneau blanc avec croix rouge","Pas de panneau spécifique","Panneau jaune en losange"],a:2,tip:"La priorité à droite s'applique en l'absence de tout panneau spécifique."},
+  {q:"Sur autoroute, dans quelle file doit-on circuler normalement ?",opts:["La voie de gauche","La voie du milieu","La voie de droite","N'importe laquelle"],a:2,tip:"Sur autoroute, la file de droite est la file normale. La gauche est réservée au dépassement."},
+  {q:"Que faut-il faire avant de changer de direction ?",opts:["Klaxonner","Actionner le clignotant à l'avance","Freiner brusquement","Rien de spécial"],a:1,tip:"Il faut actionner le clignotant à l'avance pour prévenir les autres usagers."},
+  {q:"Quelle est la règle en cas de doute sur la priorité ?",opts:["Accélérer","Klaxonner","Ralentir et céder le passage","Ignorer"],a:2,tip:"En cas de doute, la prudence impose de ralentir et de céder le passage."},
+  {q:"Quand utilise-t-on les feux de route (pleins phares) ?",opts:["Toujours la nuit","Uniquement en ville","Hors agglomération, sans véhicule venant en face","En brouillard"],a:2,tip:"Les feux de route s'utilisent hors agglomération quand aucun véhicule ne vient en face."},
+  {q:"Quel est le signe d'un aquaplaning ?",opts:["Vibrations du volant","Perte de direction du volant","Fumée des roues","Voyant ABS"],a:1,tip:"L'aquaplaning se manifeste par une perte soudaine de direction et de la réponse du volant."},
+  {q:"Distance d'arrêt à 130 km/h sur route sèche ?",opts:["50m","75m","110m","175m"],a:3,tip:"À 130 km/h, la distance d'arrêt est d'environ 175 mètres (réaction + freinage)."},
+  {q:"Que signifie le marquage jaune sur la chaussée ?",opts:["Voie de bus","Travaux ou restriction temporaire","Piste cyclable","Voie réservée"],a:1,tip:"Le marquage jaune indique des restrictions temporaires liées à des travaux."},
+];
+
+const EVAL_HISTORY = [
+  {date:'Aujourd\'hui 09h14',score:16,total:20,type:'Simulation complète'},
+  {date:'Hier 20h32',score:14,total:20,type:'Simulation complète'},
+  {date:'12 juin 15h00',score:13,total:20,type:'Quiz rapide'},
+  {date:'10 juin 11h22',score:18,total:20,type:'Simulation complète'},
+  {date:'8 juin 09h05',score:12,total:20,type:'Quiz rapide'},
+];
+
+const NOTIFS = [
+  {id:'daily',label:'Rappel quotidien','icon':'📅',on:true},
+  {id:'result',label:'Résultats d\'évaluation','icon':'🎯',on:true},
+  {id:'news',label:'Nouveautés & cours',icon:'📚',on:false},
+  {id:'promo',label:'Offres et promotions',icon:'💰',on:false},
+  {id:'exam',label:'Rappel avant examen',icon:'⏰',on:true},
+];
+
+// ══ STATE ════════════════════════════════════════════════════
+let currentPanel = 'home';
+let currentCourse = null;
+let evalMode = null;
+let evalQuestions = [];
+let evalAnswers = [];
+let evalCurrent = 0;
+let evalTimerInterval = null;
+let evalTimeLeft = 0;
+let otpType = null;
+let examDate = new Date('2025-07-15T09:00:00');
+let emailVerified = false;
+let phoneVerified = false;
+let userProfile = {firstname:'Jean',lastname:'Dupont',email:'jean.dupont@email.com',phone:'+33 6 12 34 56 78'};
+
+// ══ PANELS ═══════════════════════════════════════════════════
+function showPanel(name, btn, fromMob=false) {
+  document.querySelectorAll('.db-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  // sidebar btns
+  document.querySelectorAll('.db-nav-item').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  // mobile btns
+  document.querySelectorAll('.db-mobile-btn').forEach(b=>b.classList.remove('active'));
+  const mob = document.getElementById('mob-'+name);
+  if(mob) mob.classList.add('active');
+  // title
+  const titles = {home:'Tableau de bord',courses:'Cours de conduite',eval:'Évaluations',results:'Mes résultats',dossier:'Mon dossier',agenda:'Agenda',abonnement:'Mon abonnement',profile:'Mon profil',support:'Support'};
+  document.getElementById('pageTitle').textContent = titles[name]||name;
+  currentPanel = name;
+  window.scrollTo(0,0);
+  if(name==='results') renderResults();
+}
+
+// ══ COURSES ═══════════════════════════════════════════════════
+function renderCourses(filter='all') {
+  const list = document.getElementById('courseList');
+  const cats = {theory:'📘 Théorie',signs:'🚦 Signalisation',safety:'🛡️ Sécurité',practice:'🚗 Pratique',aid:'🩹 Secourisme',exam:'🏆 Examen'};
+  const filtered = filter==='all'?COURSES:COURSES.filter(c=>c.cat===filter);
+  list.innerHTML = filtered.map(c=>`
+    <div class="course-card" onclick="openCourse('${c.id}')">
+      <div class="course-thumb" style="background:linear-gradient(135deg,${c.color}33,${c.color}11);">
+        <span style="font-size:3.5rem">${c.emoji}</span>
+        <div class="course-progress-overlay"><div class="course-progress-fill" style="width:${c.progress}%"></div></div>
+      </div>
+      <div class="course-body">
+        <div class="course-tag ${c.cat==='exam'?'exam':c.cat==='practice'?'practice':c.cat==='safety'?'safety':'theory'}">${cats[c.cat]||c.cat}</div>
+        <div class="course-title">${c.title}</div>
+        <div class="course-meta">
+          <span>📖 ${c.lessons} leçons</span>
+          <span>⏱ ${c.duration}</span>
+          <span class="course-pct" style="color:${c.progress>=80?'var(--green-light)':c.progress>=50?'var(--blue-glow)':'var(--grey-300)'}">${c.progress}%</span>
+        </div>
+        <div class="db-progress mt-2"><div class="db-progress-bar" style="width:${c.progress}%;background:linear-gradient(90deg,${c.color},${c.color}cc);"></div></div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('lessonDetail').classList.remove('active');
+  document.getElementById('courseList').style.display='';
+}
+
+function showCourseTab(cat,btn) {
+  document.querySelectorAll('#courseTabs .db-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCourses(cat);
+}
+
+function openCourse(id) {
+  const c = COURSES.find(x=>x.id===id);
+  if(!c) return;
+  currentCourse = c;
+  document.getElementById('courseList').style.display='none';
+  document.getElementById('lessonDetail').classList.add('active');
+  document.getElementById('lessonHeader').innerHTML=`
+    <div class="flex items-center gap-3">
+      <div style="font-size:3rem">${c.emoji}</div>
+      <div><div style="font-size:1.1rem;font-weight:800">${c.title}</div><div class="text-sm text-muted">${c.desc}</div></div>
+    </div>
+    <div class="mt-3"><div class="flex justify-between mb-1"><span class="text-sm">Progression</span><span class="text-sm fw-bold">${c.progress}%</span></div><div class="db-progress"><div class="db-progress-bar" style="width:${c.progress}%;background:linear-gradient(90deg,var(--blue-bright),var(--purple-light))"></div></div></div>`;
+  document.getElementById('lessonChapters').innerHTML = c.chapters.map((ch,ci)=>`
+    <div class="lesson-chapter">
+      <div class="lesson-chapter-head" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
+        <div class="lesson-chapter-icon" style="background:${ch.color}">${ch.icon}</div>
+        <div style="flex:1"><div class="fw-bold text-sm">${ch.title}</div><div class="text-sm text-muted">${ch.lessons.length} leçons</div></div>
+        <span style="color:var(--grey-400)">▾</span>
+      </div>
+      <div class="lesson-chapter-body">
+        ${ch.lessons.map((l,li)=>`
+          <div class="lesson-item" onclick="openLesson('${c.id}',${ci},${li})">
+            <div class="lesson-item-icon" style="background:${ch.color}">${li<2?'▶':'🔒'}</div>
+            <div style="flex:1"><div class="text-sm fw-bold">${l.t}</div><div class="text-sm text-muted">⏱ ${l.d}</div></div>
+            <div class="lesson-item-done ${li<2?'done':''}">${li<2?'✓':''}</div>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function closeLessonDetail() {
+  document.getElementById('lessonDetail').classList.remove('active');
+  document.getElementById('courseList').style.display='';
+}
+
+function openLesson(cid,ci,li) {
+  const c=COURSES.find(x=>x.id===cid);
+  const ch=c.chapters[ci]; const l=ch.lessons[li];
+  alert(`📖 Leçon : ${l.t}\n\nDurée estimée : ${l.d}\n\n[Dans la version complète, la leçon s'ouvre ici avec vidéo, texte, et quiz interactif.]`);
+}
+
+// ══ EVAL ══════════════════════════════════════════════════════
+function startEval(mode) {
+  evalMode = mode;
+  const count = mode==='full'?Math.min(12,QUESTIONS.length):Math.min(10,QUESTIONS.length);
+  evalQuestions = [...QUESTIONS].sort(()=>Math.random()-.5).slice(0,count);
+  evalAnswers = new Array(evalQuestions.length).fill(-1);
+  evalCurrent = 0;
+  evalTimeLeft = mode==='full'?40*60:10*60;
+  document.getElementById('evalHome').style.display='none';
+  document.getElementById('evalResults').style.display='none';
+  document.getElementById('evalSession').style.display='block';
+  document.getElementById('evalQTotal').textContent=evalQuestions.length;
+  renderEvalQuestion();
+  startEvalTimer();
+}
+
+function renderEvalQuestion() {
+  const q=evalQuestions[evalCurrent];
+  document.getElementById('evalQNum').textContent=evalCurrent+1;
+  document.getElementById('evalProgressBar').style.width=((evalCurrent/evalQuestions.length)*100)+'%';
+  document.getElementById('evalPrevBtn').disabled=evalCurrent===0;
+  document.getElementById('evalNextBtn').textContent=evalCurrent===evalQuestions.length-1?'Terminer ✓':'Suivant →';
+  const sel=evalAnswers[evalCurrent];
+  document.getElementById('evalQuestionCard').innerHTML=`
+    <div class="eval-question-num">Question ${evalCurrent+1} / ${evalQuestions.length}</div>
+    <div class="eval-question-text">${q.q}</div>
+    <div class="eval-options">
+      ${q.opts.map((o,i)=>`<div class="eval-option${sel===i?' selected':''}" onclick="selectEvalAnswer(${i})"><div class="eval-option-letter">${'ABCD'[i]}</div>${o}</div>`).join('')}
+    </div>`;
+}
+
+function selectEvalAnswer(i) {
+  evalAnswers[evalCurrent]=i;
+  renderEvalQuestion();
+}
+
+function evalNav(dir) {
+  if(dir===1 && evalCurrent===evalQuestions.length-1){ endEval(false); return; }
+  evalCurrent=Math.max(0,Math.min(evalQuestions.length-1,evalCurrent+dir));
+  renderEvalQuestion();
+}
+
+function startEvalTimer() {
+  clearInterval(evalTimerInterval);
+  evalTimerInterval=setInterval(()=>{
+    evalTimeLeft--;
+    const m=Math.floor(evalTimeLeft/60),s=evalTimeLeft%60;
+    document.getElementById('evalTimer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(evalTimeLeft<=0){ clearInterval(evalTimerInterval); endEval(false); }
+  },1000);
+}
+
+function endEval(manual) {
+  clearInterval(evalTimerInterval);
+  let correct=0;
+  evalQuestions.forEach((q,i)=>{ if(evalAnswers[i]===q.a) correct++; });
+  const score=Math.round((correct/evalQuestions.length)*20*10)/10;
+  const pass=score>=14;
+  document.getElementById('evalSession').style.display='none';
+  const pct=Math.round((score/20)*100);
+  const color=score>=16?'var(--green-light)':score>=14?'var(--blue-glow)':score>=10?'var(--orange-light)':'#f87171';
+  document.getElementById('evalResults').style.display='block';
+  document.getElementById('evalResults').innerHTML=`
+    <div class="db-card" style="text-align:center;padding:2.5rem;">
+      <div style="font-size:3rem;margin-bottom:1rem">${pass?'🎉':'💪'}</div>
+      <div style="font-size:1.3rem;font-weight:800;margin-bottom:.5rem">${pass?'Bravo ! Vous êtes prêt(e)':'Continuez l\'entraînement !'}</div>
+      <div class="text-sm text-muted mb-3">${evalQuestions.length} questions · ${correct} bonnes réponses</div>
+      <div class="score-ring mb-3">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="${color}" stroke-width="10" stroke-dasharray="${2*Math.PI*50}" stroke-dashoffset="${2*Math.PI*50*(1-pct/100)}" stroke-linecap="round"/>
+        </svg>
+        <div class="score-ring-num"><div class="score-ring-val" style="color:${color}">${score}</div><div class="score-ring-denom">/20</div></div>
+      </div>
+      <div class="flex gap-2 mt-3" style="justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary btn-lg" onclick="retryEval()">🔄 Recommencer</button>
+        <button class="btn btn-outline btn-lg" onclick="reviewEval()">📋 Voir les réponses</button>
+      </div>
+    </div>`;
+  EVAL_HISTORY.unshift({date:'Aujourd\'hui',score,total:20,type:evalMode==='full'?'Simulation complète':'Quiz rapide'});
+}
+
+function retryEval() {
+  document.getElementById('evalResults').style.display='none';
+  document.getElementById('evalHome').style.display='block';
+}
+
+function reviewEval() {
+  let html=`<div class="db-card"><div class="db-card-title mb-3">📋 Correction détaillée</div>`;
+  evalQuestions.forEach((q,i)=>{
+    const sel=evalAnswers[i]; const correct=q.a; const ok=sel===correct;
+    html+=`<div style="margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border);">
+      <div class="text-sm fw-bold mb-1">Q${i+1}. ${q.q}</div>
+      <div class="eval-option ${ok?'correct':'wrong'}" style="cursor:default;padding:.625rem .875rem;margin-bottom:.375rem;">
+        <div class="eval-option-letter">${'ABCD'[sel<0?correct:sel]}</div>${q.opts[sel<0?correct:sel]}
+        <span style="margin-left:auto">${ok?'✅':'❌'}</span></div>
+      ${!ok?`<div class="eval-option correct" style="cursor:default;padding:.625rem .875rem;"><div class="eval-option-letter">${'ABCD'[correct]}</div>${q.opts[correct]} <span style="margin-left:auto">✅</span></div>`:''}
+      <div style="font-size:.78rem;color:var(--grey-300);margin-top:.5rem;">💡 ${q.tip}</div>
+    </div>`; });
+  html+=`<button class="btn btn-primary" onclick="retryEval()">🔄 Recommencer</button></div>`;
+  document.getElementById('evalResults').innerHTML=html;
+}
+
+function renderEvalHistory() {
+  const el=document.getElementById('evalHistory');
+  if(!el) return;
+  el.innerHTML=EVAL_HISTORY.map(r=>{
+    const color=r.score>=16?'var(--green-light)':r.score>=14?'var(--blue-glow)':r.score>=10?'var(--orange-light)':'#f87171';
+    return `<div style="display:flex;align-items:center;justify-content:space-between;padding:.75rem 0;border-bottom:1px solid var(--border);">
+      <div><div class="text-sm fw-bold">${r.type}</div><div class="text-sm text-muted">${r.date}</div></div>
+      <div style="font-size:1.2rem;font-weight:800;color:${color}">${r.score}<span style="font-size:.75rem;color:var(--grey-400)">/20</span></div>
+    </div>`;}).join('');
+}
+
+// ══ RESULTS ══════════════════════════════════════════════════
+function renderResults() {
+  const chart=document.getElementById('scoreChart');
+  if(chart) {
+    chart.innerHTML=EVAL_HISTORY.slice().reverse().map((r,i)=>{
+      const h=Math.round((r.score/20)*100);
+      const color=r.score>=16?'var(--green-light)':r.score>=14?'var(--blue-glow)':r.score>=10?'var(--orange-light)':'#f87171';
+      return `<div style="display:flex;flex-direction:column;align-items:center;gap:.375rem;flex:1;min-width:40px">
+        <div style="font-size:.72rem;font-weight:700;color:${color}">${r.score}</div>
+        <div style="width:28px;background:rgba(255,255,255,.06);border-radius:4px;height:80px;display:flex;align-items:flex-end;">
+          <div style="width:100%;height:${h}%;background:${color};border-radius:4px;"></div></div>
+        <div style="font-size:.6rem;color:var(--grey-400);text-align:center">${r.date.split(' ')[0]}</div>
+      </div>`;}).join('');
+  }
+  const fh=document.getElementById('fullHistory');
+  if(fh) {
+    fh.innerHTML=EVAL_HISTORY.map(r=>{
+      const color=r.score>=16?'var(--green-light)':r.score>=14?'var(--blue-glow)':r.score>=10?'var(--orange-light)':'#f87171';
+      const pass=r.score>=14;
+      return `<div style="display:flex;align-items:center;justify-content:space-between;padding:.875rem 0;border-bottom:1px solid var(--border);gap:.75rem;flex-wrap:wrap;">
+        <div class="flex items-center gap-2"><span style="font-size:1.2rem">${pass?'✅':'❌'}</span><div><div class="text-sm fw-bold">${r.type}</div><div class="text-sm text-muted">${r.date}</div></div></div>
+        <div class="flex items-center gap-2">
+          <div style="font-size:1.3rem;font-weight:800;color:${color}">${r.score}<span style="font-size:.7rem;color:var(--grey-400)">/20</span></div>
+          <span class="tag ${pass?'tag-green':'tag-orange'}">${pass?'Reçu':'Insuffisant'}</span>
+        </div>
+      </div>`;}).join('');
+  }
+}
+
+// ══ COUNTDOWN ════════════════════════════════════════════════
+function updateCountdown() {
+  const diff=examDate-new Date();
+  if(diff<0){ document.getElementById('cd-j').textContent='--'; return; }
+  const j=Math.floor(diff/86400000), h=Math.floor((diff%86400000)/3600000);
+  const m=Math.floor((diff%3600000)/60000), s=Math.floor((diff%60000)/1000);
+  document.getElementById('cd-j').textContent=String(j).padStart(2,'0');
+  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+}
+setInterval(updateCountdown,1000); updateCountdown();
+
+function setExamDate() {
+  const val=document.getElementById('examDateInput').value;
+  if(val){ examDate=new Date(val+'T09:00:00'); closeModal('modalExam'); }
+}
+
+// ══ MODALS ═══════════════════════════════════════════════════
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');}));
+
+// ══ PROFILE ══════════════════════════════════════════════════
+function showProfileTab(name,btn) {
+  document.querySelectorAll('#profile-info,#profile-verify,#profile-security,#profile-notifs').forEach(el=>el.style.display='none');
+  document.getElementById('profile-'+name).style.display='block';
+  document.querySelectorAll('#profileTabs .db-tab').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  if(name==='notifs') renderNotifSettings();
+}
+
+function openVerifyTab() {
+  showPanel('profile',null);
+  setTimeout(()=>{ const btn=document.querySelector('#profileTabs .db-tab:nth-child(2)'); if(btn){ showProfileTab('verify',btn); btn.classList.add('active'); } },100);
+}
+
+function saveProfile() {
+  userProfile.firstname=document.getElementById('profFirstname').value;
+  userProfile.lastname=document.getElementById('profLastname').value;
+  document.getElementById('topAvatar').textContent=userProfile.firstname[0];
+  document.getElementById('profileAvatar').textContent=userProfile.firstname[0];
+  showToast('✅ Profil enregistré');
+}
+
+function triggerAvatarUpload(){ document.getElementById('avatarInput').click(); }
+
+function handleAvatarUpload(input) {
+  const file=input.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const av=document.getElementById('profileAvatar');
+    av.innerHTML=`<img src="${e.target.result}" alt="Avatar">`;
+    document.getElementById('topAvatar').innerHTML=`<img src="${e.target.result}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+    showToast('📸 Photo mise à jour');
+  };
+  reader.readAsDataURL(file);
+}
+
+function triggerUpload(type) { document.getElementById('docUpload').click(); }
+
+// ══ OTP / VERIFICATION ════════════════════════════════════════
+function sendOTP(type) {
+  otpType=type;
+  document.getElementById('otpModalTitle').textContent=type==='email'?'Vérification email':'Vérification téléphone';
+  document.getElementById('otpModalDesc').textContent=type==='email'
+    ?`Code à 6 chiffres envoyé à ${userProfile.email}`
+    :`Code à 6 chiffres envoyé au ${userProfile.phone}`;
+  for(let i=0;i<6;i++) document.getElementById('otp'+i).value='';
+  openModal('modalOTP');
+  setTimeout(()=>document.getElementById('otp0').focus(),100);
+  showToast(`📨 Code envoyé${type==='email'?' par email':' par SMS'}`);
+}
+
+function otpNav(idx) {
+  const v=document.getElementById('otp'+idx).value;
+  if(v && idx<5) document.getElementById('otp'+(idx+1)).focus();
+}
+
+function otpBack(e,idx) {
+  if(e.key==='Backspace' && !document.getElementById('otp'+idx).value && idx>0)
+    document.getElementById('otp'+(idx-1)).focus();
+}
+
+function verifyOTP() {
+  let code=''; for(let i=0;i<6;i++) code+=document.getElementById('otp'+i).value;
+  if(code.length<6){ showToast('⚠️ Entrez les 6 chiffres','warn'); return; }
+  // Demo: any 6-digit code works
+  closeModal('modalOTP');
+  if(otpType==='email'){ emailVerified=true; document.getElementById('emailBadge').className='verify-badge verified'; document.getElementById('emailBadge').textContent='✓ Vérifié'; document.getElementById('emailVerifyStatus').innerHTML='<div class="verify-badge verified mb-2">✅ Email vérifié</div>'; }
+  else { phoneVerified=true; document.getElementById('phoneBadge').className='verify-badge verified'; document.getElementById('phoneBadge').textContent='✓ Vérifié'; document.getElementById('phoneVerifyStatus').innerHTML='<div class="verify-badge verified mb-2">✅ Téléphone vérifié</div>'; }
+  if(emailVerified && phoneVerified){ document.getElementById('verifyAlert').style.display='none'; }
+  showToast('✅ '+(otpType==='email'?'Email':'Téléphone')+' vérifié !');
+}
+
+function resendOTP() { showToast('📨 Code renvoyé'); }
+
+// ══ NOTIFS ════════════════════════════════════════════════════
+let notifStates={};
+NOTIFS.forEach(n=>notifStates[n.id]=n.on);
+function renderNotifSettings() {
+  document.getElementById('notifsList').innerHTML=NOTIFS.map(n=>`
+    <div class="flex justify-between items-center">
+      <div class="flex items-center gap-2"><span>${n.icon}</span><span class="text-sm">${n.label}</span></div>
+      <label style="position:relative;display:inline-block;width:40px;height:22px;cursor:pointer;">
+        <input type="checkbox" ${notifStates[n.id]?'checked':''} onchange="notifStates['${n.id}']=this.checked" style="opacity:0;width:0;height:0;">
+        <span style="position:absolute;inset:0;background:${notifStates[n.id]?'var(--blue-bright)':'rgba(255,255,255,.15)'};border-radius:11px;transition:.2s;"></span>
+        <span style="position:absolute;top:3px;left:${notifStates[n.id]?'21px':'3px'};width:16px;height:16px;background:#fff;border-radius:50%;transition:.2s;"></span>
+      </label>
+    </div>`).join('');
+}
+
+// ══ TOAST ════════════════════════════════════════════════════
+function showToast(msg, type='ok') {
+  let t=document.getElementById('toast');
+  if(!t){ t=document.createElement('div'); t.id='toast'; t.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy-card);border:1px solid var(--border-bright);border-radius:var(--radius-lg);padding:.75rem 1.25rem;font-size:.85rem;font-weight:600;z-index:9999;opacity:0;transition:all .3s;white-space:nowrap;'; document.body.appendChild(t); }
+  t.textContent=msg; t.style.opacity='1'; t.style.transform='translateX(-50%) translateY(0)';
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateX(-50%) translateY(20px)'; },2500);
+}
+
+// ══ LOGOUT / GREETING ════════════════════════════════════════
+function logout() { if(confirm('Se déconnecter ?')) window.location.href='connexion.html'; }
+function toggleNotif() { showToast('🔔 Aucune nouvelle notification'); }
+
+function setGreeting() {
+  const h=new Date().getHours();
+  const g=h<12?'Bonjour':'Bonsoir';
+  document.getElementById('greeting').textContent=`${g} ${userProfile.firstname} 👋`;
+}
+setGreeting();
+
+// ══ INIT ════════════════════════════════════════════════════
+renderCourses();
+renderEvalHistory();
+renderNotifSettings();
+
+// Back button fix
+window.addEventListener('pageshow',function(e){ if(e.persisted) document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el=>el.classList.add('visible')); });
+</script>
+</body>
+</html>

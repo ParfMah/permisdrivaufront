@@ -1,0 +1,20 @@
+# DriveEU — robots.txt
+# https://driveeu.eu
+
+User-agent: *
+Allow: /
+
+# Protect private areas
+Disallow: /pages/dashboard.html
+Disallow: /pages/admin.html
+Disallow: /pages/suivi-dossier.html
+Disallow: /pages/reservation.html
+Disallow: /pages/reset-password.html
+
+# Allow all assets
+Allow: /css/
+Allow: /js/
+Allow: /images/
+
+# Sitemap
+Sitemap: https://driveeu.eu/sitemap.xml

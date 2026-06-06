@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Page introuvable — DriveEU</title>
+  <link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{font-size:16px;}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#0a0f1e;color:#f1f5f9;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;overflow-x:hidden;}
+    .wrap{max-width:520px;width:100%;}
+    .logo{display:inline-flex;align-items:center;gap:.625rem;text-decoration:none;margin-bottom:3rem;}
+    .logo img{height:40px;width:40px;}
+    .logo-text{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;color:#f1f5f9;}
+    .logo-text span{background:linear-gradient(135deg,#60a5fa,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .code{font-size:clamp(5rem,20vw,9rem);font-weight:800;line-height:1;letter-spacing:-.05em;background:linear-gradient(135deg,#2563eb,#60a5fa,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem;}
+    h1{font-size:clamp(1.4rem,4vw,2rem);font-weight:800;margin-bottom:.875rem;}
+    p{font-size:.95rem;color:#94a3b8;line-height:1.7;margin-bottom:2.5rem;max-width:400px;margin-inline:auto;}
+    .btns{display:flex;gap:.875rem;justify-content:center;flex-wrap:wrap;}
+    .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.75rem 1.5rem;border-radius:999px;font-family:inherit;font-size:.9rem;font-weight:600;cursor:pointer;text-decoration:none;border:none;transition:all .2s;}
+    .btn-primary{background:#2563eb;color:#fff;}
+    .btn-primary:hover{background:#1d4ed8;transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,99,235,.4);}
+    .btn-outline{background:transparent;color:#f1f5f9;border:1.5px solid rgba(255,255,255,.15);}
+    .btn-outline:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.3);}
+    .road{font-size:4rem;margin-bottom:.5rem;animation:bounce 2s ease-in-out infinite;}
+    @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+    .suggestions{margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.07);}
+    .suggestions-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#64748b;margin-bottom:1rem;}
+    .links-grid{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;}
+    .link-chip{display:inline-flex;align-items:center;gap:.3rem;padding:.375rem .875rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:999px;font-size:.8rem;color:#94a3b8;text-decoration:none;transition:all .2s;}
+    .link-chip:hover{background:rgba(37,99,235,.15);border-color:rgba(37,99,235,.35);color:#60a5fa;}
+    @media(max-width:400px){.btns{flex-direction:column;align-items:stretch;}.btn{justify-content:center;}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="index.html" class="logo">
+      <img src="images/logo-mark.svg" alt="">
+      <span class="logo-text">Drive<span>EU</span></span>
+    </a>
+
+    <div class="road">🚗</div>
+    <div class="code">404</div>
+    <h1>Page introuvable</h1>
+    <p>La page que vous cherchez n'existe pas ou a été déplacée. Pas de panique, reprenons la route ensemble.</p>
+
+    <div class="btns">
+      <a href="index.html" class="btn btn-primary">🏠 Retour à l'accueil</a>
+      <a href="javascript:history.back()" class="btn btn-outline">← Page précédente</a>
+    </div>
+
+    <div class="suggestions">
+      <div class="suggestions-title">Pages populaires</div>
+      <div class="links-grid">
+        <a href="pages/simulateur.html" class="link-chip">🎮 Simulateur</a>
+        <a href="pages/tarifs.html" class="link-chip">💰 Tarifs</a>
+        <a href="pages/formation-code.html" class="link-chip">📚 Code de la route</a>
+        <a href="pages/faq.html" class="link-chip">❓ FAQ</a>
+        <a href="pages/connexion.html" class="link-chip">🔑 Connexion</a>
+        <a href="pages/inscription.html" class="link-chip">🚀 S'inscrire</a>
+        <a href="pages/contact.html" class="link-chip">📞 Contact</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

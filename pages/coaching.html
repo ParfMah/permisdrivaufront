@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Coaching personnalisé DriveEU — Un expert vous accompagne de A à Z pour obtenir votre permis rapidement et légalement.">
+  <meta property="og:image" content="https://driveeu.eu/images/logo-mark.svg">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <title>Coaching personnalisé — DriveEU</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../images/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .coach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;}
+    .coach-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-xl);padding:2rem;text-align:center;transition:all .3s;}
+    .coach-card:hover{border-color:var(--blue-glow);transform:translateY(-4px);box-shadow:0 12px 40px rgba(37,99,235,.2);}
+    .coach-avatar{width:80px;height:80px;border-radius:50%;margin:0 auto 1.25rem;display:flex;align-items:center;justify-content:center;font-size:2rem;}
+    .steps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.25rem;}
+    .step-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-xl);padding:1.75rem;position:relative;}
+    .step-num{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-bright));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;margin-bottom:1rem;}
+    @media(max-width:640px){.coach-grid,.steps-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<!-- DRIVEEU — SHARED HEADER COMPONENT -->
+<!-- Paste at top of <body> on every page -->
+
+<!-- ═══════════════════════════════════════════════════════
+     TOP BAR
+══════════════════════════════════════════════════════════ -->
+<div class="topbar" style="background:rgba(37,99,235,.12);border-bottom:1px solid rgba(37,99,235,.2);padding:6px 0;font-size:.76rem;color:var(--grey-200);">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:1.5rem;">
+      <span>🇪🇺 Plateforme européenne certifiée</span>
+      <span>✅ Processus 100% légal</span>
+      <span>⚡ Résultats en 2-6 semaines</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <span>📞 +33 1 23 45 67 89</span>
+      <span>📧 contact@driveeu.eu</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN NAVIGATION
+══════════════════════════════════════════════════════════ -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+
+    <!-- Logo -->
+    <a href="index.html" class="nav-logo" aria-label="DriveEU — Accueil">
+      <img src="../images/logo-mark.svg" alt="" aria-hidden="true" style="height:40px;width:40px;flex-shrink:0;">
+      <div style="display:flex;flex-direction:column;line-height:1.1;">
+        <span style="font-family:var(--font-display,'Plus Jakarta Sans',sans-serif);font-size:1.25rem;font-weight:800;letter-spacing:-.03em;color:var(--white);">Drive<span style="background:linear-gradient(135deg,#60a5fa,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">EU</span></span>
+        <span style="font-size:.58rem;color:var(--grey-400);letter-spacing:.06em;font-weight:500;text-transform:uppercase;">Permis européen</span>
+      </div>
+    </a>
+
+    <!-- Desktop Links -->
+    <nav class="nav-links" role="navigation" aria-label="Navigation principale">
+
+      <!-- Formations dropdown -->
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link" aria-haspopup="true">
+          Formations <span style="font-size:.7rem;opacity:.6">▾</span>
+        </a>
+        <div class="nav-dropdown-menu" role="menu">
+          <a href="pages/formation-code.html" class="nav-dropdown-item" role="menuitem">
+            <div class="nav-dropdown-item-icon" style="background:rgba(37,99,235,.15)">📚</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Code de la route</div>
+              <div style="font-size:.76rem;color:var(--grey-400)">Cours en ligne + simulateur</div>
+            </div>
+          </a>
+          <a href="pages/formation-pratique.html" class="nav-dropdown-item" role="menuitem">
+            <div class="nav-dropdown-item-icon" style="background:rgba(16,185,129,.15)">🚗</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Formation pratique</div>
+              <div style="font-size:.76rem;color:var(--grey-400)">Auto-écoles partenaires</div>
+            </div>
+          </a>
+          <a href="pages/types-permis.html" class="nav-dropdown-item" role="menuitem">
+            <div class="nav-dropdown-item-icon" style="background:rgba(245,158,11,.15)">🏍️</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Types de permis</div>
+              <div style="font-size:.76rem;color:var(--grey-400)">B, A, C, D, BE…</div>
+            </div>
+          </a>
+          <a href="pages/formation-distance.html" class="nav-dropdown-item" role="menuitem">
+            <div class="nav-dropdown-item-icon" style="background:rgba(139,92,246,.15)">💻</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Formation à distance</div>
+              <div style="font-size:.76rem;color:var(--grey-400)">100% en ligne</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <a href="pages/simulateur.html" class="nav-link">Simulateur</a>
+
+      <!-- Services dropdown -->
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link" aria-haspopup="true">
+          Services <span style="font-size:.7rem;opacity:.6">▾</span>
+        </a>
+        <div class="nav-dropdown-menu" role="menu">
+          <a href="pages/reservation.html" class="nav-dropdown-item" role="menuitem">
+            <div class="nav-dropdown-item-icon" style="background:rgba(37,99,235,.15)">📅</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Réservation d'examen</div>
+            </div>
+          </a>
+          <a href="pages/suivi-dossier.html" class="nav-dropdown-item" role="menuitem">
+            <div class="nav-dropdown-item-icon" style="background:rgba(16,185,129,.15)">📋</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Suivi de dossier</div>
+            </div>
+          </a>
+          <a href="pages/coaching.html" class="nav-dropdown-item" role="menuitem">
+            <div class="nav-dropdown-item-icon" style="background:rgba(245,158,11,.15)">🎯</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Coaching personnalisé</div>
+            </div>
+          </a>
+          <a href="pages/support.html" class="nav-dropdown-item" role="menuitem">
+            <div class="nav-dropdown-item-icon" style="background:rgba(239,68,68,.15)">💬</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);font-size:.88rem">Support multilingue</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <a href="pages/tarifs.html" class="nav-link">Tarifs</a>
+      <a href="pages/blog.html" class="nav-link">Blog</a>
+      <a href="pages/a-propos.html" class="nav-link">À propos</a>
+    </nav>
+
+    <!-- Right Actions -->
+    <div class="nav-right">
+      <!-- Language Selector -->
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn" aria-label="Changer de langue" aria-expanded="false">
+          <span class="lang-flag">🇫🇷</span>
+          <span id="currentLang">FR</span>
+          <span style="font-size:.65rem;opacity:.5">▾</span>
+        </button>
+        <div class="lang-dropdown" id="langDropdown" role="listbox">
+          <div class="lang-option active" data-lang="fr" role="option">
+            <span class="lang-flag">🇫🇷</span> Français
+          </div>
+          <div class="lang-option" data-lang="en" role="option">
+            <span class="lang-flag">🇬🇧</span> English
+          </div>
+          <div class="lang-option" data-lang="de" role="option">
+            <span class="lang-flag">🇩🇪</span> Deutsch
+          </div>
+          <div class="lang-option" data-lang="es" role="option">
+            <span class="lang-flag">🇪🇸</span> Español
+          </div>
+          <div class="lang-option" data-lang="it" role="option">
+            <span class="lang-flag">🇮🇹</span> Italiano
+          </div>
+        </div>
+      </div>
+
+      <a href="pages/connexion.html" class="btn btn-outline btn-sm hide-mobile">Connexion</a>
+      <a href="pages/inscription.html" class="btn btn-primary btn-sm hide-mobile">Commencer</a>
+
+      <!-- Mobile Toggle -->
+      <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Mobile Navigation -->
+<div class="nav-mobile" id="navMobile" aria-hidden="true" role="dialog" aria-label="Menu mobile">
+  <div class="nav-mobile-inner">
+    <div class="nav-mobile-section-title">Formations</div>
+    <a href="formation-code.html" class="nav-mobile-link">📚 Code de la route</a>
+    <a href="formation-pratique.html" class="nav-mobile-link">🚗 Formation pratique</a>
+    <a href="formation-distance.html" class="nav-mobile-link">💻 Formation à distance</a>
+    <a href="types-permis.html" class="nav-mobile-link">🏍️ Types de permis</a>
+    <a href="je-sais-conduire.html" class="nav-mobile-link">✅ Je sais conduire</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-section-title">Outils</div>
+    <a href="simulateur.html" class="nav-mobile-link">🎮 Simulateur</a>
+    <a href="reservation.html" class="nav-mobile-link">📅 Réservation</a>
+    <a href="suivi-dossier.html" class="nav-mobile-link">📋 Suivi dossier</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-section-title">Services</div>
+    <a href="coaching.html" class="nav-mobile-link">🎯 Coaching personnalisé</a>
+    <a href="support.html" class="nav-mobile-link">💬 Support</a>
+    <a href="partenaires.html" class="nav-mobile-link">🤝 Partenaires</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-section-title">Infos</div>
+    <a href="tarifs.html" class="nav-mobile-link">💰 Tarifs</a>
+    <a href="blog.html" class="nav-mobile-link">📝 Blog</a>
+    <a href="faq.html" class="nav-mobile-link">❓ FAQ</a>
+    <a href="temoignages.html" class="nav-mobile-link">⭐ Témoignages</a>
+    <a href="a-propos.html" class="nav-mobile-link">ℹ️ À propos</a>
+    <a href="contact.html" class="nav-mobile-link">📞 Contact</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-actions">
+      <a href="connexion.html" class="btn btn-outline" style="width:100%;justify-content:center">Connexion</a>
+      <a href="inscription.html" class="btn btn-primary" style="width:100%;justify-content:center">Commencer</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════ -->
+<!-- Place before closing </body> tag -->
+
+<main>
+  <!-- Hero -->
+  <section class="page-hero" style="padding-block:5rem 4rem;text-align:center;">
+    <div class="container">
+      <div class="section-label reveal">🎓 Coaching personnalisé</div>
+      <h1 class="heading-1 reveal" style="max-width:700px;margin:1.25rem auto;">Un expert à vos côtés,<br><span class="text-gradient">du début à l'examen</span></h1>
+      <p class="body-lg reveal" style="max-width:580px;margin:1.25rem auto 2.5rem;color:var(--grey-300);">Bénéficiez d'un accompagnement 100 % personnalisé avec un coach certifié DriveEU. Analyse de votre profil, plan de formation sur-mesure, sessions live et suivi continu jusqu'à l'obtention de votre permis.</p>
+      <div class="hero-cta-group reveal" style="justify-content:center;">
+        <a href="inscription.html" class="btn btn-primary btn-lg">🚀 Démarrer mon coaching</a>
+        <a href="tarifs.html" class="btn btn-outline btn-lg">Voir les tarifs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section" style="padding-block:2.5rem;">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1.5rem;text-align:center;">
+        <div class="reveal"><div style="font-size:2.2rem;font-weight:800;color:var(--blue-glow);">97%</div><div style="color:var(--grey-300);font-size:.9rem;">taux de réussite au 1er essai</div></div>
+        <div class="reveal"><div style="font-size:2.2rem;font-weight:800;color:var(--green);">3 sem.</div><div style="color:var(--grey-300);font-size:.9rem;">durée moyenne de formation</div></div>
+        <div class="reveal"><div style="font-size:2.2rem;font-weight:800;color:var(--purple-light);">48h</div><div style="color:var(--grey-300);font-size:.9rem;">de réponse garantie</div></div>
+        <div class="reveal"><div style="font-size:2.2rem;font-weight:800;color:var(--gold);">27</div><div style="color:var(--grey-300);font-size:.9rem;">pays européens couverts</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comment ça marche -->
+  <section class="section">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3rem;">
+        <div class="section-label reveal">Processus</div>
+        <h2 class="heading-2 reveal">Comment fonctionne<br>le coaching DriveEU ?</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card reveal"><div class="step-num">1</div><div style="font-size:1.5rem;margin-bottom:.75rem;">🔍</div><h3 style="font-size:1rem;font-weight:700;margin-bottom:.625rem;">Analyse de votre profil</h3><p style="font-size:.875rem;color:var(--grey-300);">Votre coach évalue votre niveau, votre pays de résidence et vos contraintes d'agenda pour construire un plan totalement adapté.</p></div>
+        <div class="step-card reveal"><div class="step-num">2</div><div style="font-size:1.5rem;margin-bottom:.75rem;">📋</div><h3 style="font-size:1rem;font-weight:700;margin-bottom:.625rem;">Plan personnalisé</h3><p style="font-size:.875rem;color:var(--grey-300);">Vous recevez un programme de formation détaillé semaine par semaine, avec les modules prioritaires identifiés par l'IA.</p></div>
+        <div class="step-card reveal"><div class="step-num">3</div><div style="font-size:1.5rem;margin-bottom:.75rem;">🎥</div><h3 style="font-size:1rem;font-weight:700;margin-bottom:.625rem;">Sessions live</h3><p style="font-size:.875rem;color:var(--grey-300);">2 à 4 sessions visio par semaine avec votre coach : révisions ciblées, questions, simulations d'examen commentées.</p></div>
+        <div class="step-card reveal"><div class="step-num">4</div><div style="font-size:1.5rem;margin-bottom:.75rem;">📊</div><h3 style="font-size:1rem;font-weight:700;margin-bottom:.625rem;">Suivi en temps réel</h3><p style="font-size:.875rem;color:var(--grey-300);">Votre tableau de bord affiche votre progression et votre coach adapte le programme si nécessaire.</p></div>
+        <div class="step-card reveal"><div class="step-num">5</div><div style="font-size:1.5rem;margin-bottom:.75rem;">🏆</div><h3 style="font-size:1rem;font-weight:700;margin-bottom:.625rem;">Examen & permis</h3><p style="font-size:.875rem;color:var(--grey-300);">Votre coach vous accompagne jusqu'au jour de l'examen avec un débriefing final et des conseils anti-stress.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coachs -->
+  <section class="section" style="background:rgba(255,255,255,.02);">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3rem;">
+        <div class="section-label reveal">L'équipe</div>
+        <h2 class="heading-2 reveal">Nos coachs certifiés</h2>
+        <p class="body-md reveal" style="max-width:520px;margin:1rem auto 0;color:var(--grey-300);">Tous nos coachs sont d'anciens moniteurs agréés avec minimum 5 ans d'expérience et formés à la pédagogie digitale.</p>
+      </div>
+      <div class="coach-grid">
+        <div class="coach-card reveal"><div class="coach-avatar" style="background:linear-gradient(135deg,#1e40af,#2563eb);">👨‍🏫</div><h3 style="font-weight:700;margin-bottom:.375rem;">Marc Delacroix</h3><div style="font-size:.8rem;color:var(--blue-glow);margin-bottom:.625rem;">Coach Senior · 12 ans d'exp.</div><p style="font-size:.82rem;color:var(--grey-300);">Spécialisé France & Belgique. Expert en pédagogie adaptée et conduite urbaine.</p></div>
+        <div class="coach-card reveal"><div class="coach-avatar" style="background:linear-gradient(135deg,#059669,#34d399);">👩‍🏫</div><h3 style="font-weight:700;margin-bottom:.375rem;">Sofia Ramírez</h3><div style="font-size:.8rem;color:var(--green);margin-bottom:.625rem;">Coach Bilingue · 8 ans d'exp.</div><p style="font-size:.82rem;color:var(--grey-300);">Espagne & Amérique Latine. Coaching en français et espagnol. Taux 98 %.</p></div>
+        <div class="coach-card reveal"><div class="coach-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">👨‍💼</div><h3 style="font-weight:700;margin-bottom:.375rem;">Klaus Bauer</h3><div style="font-size:.8rem;color:var(--purple-light);margin-bottom:.625rem;">Coach Autoroutier · 10 ans</div><p style="font-size:.82rem;color:var(--grey-300);">Allemagne, Suisse & Autriche. Spécialiste conduite sur autoroute et code allemand.</p></div>
+        <div class="coach-card reveal"><div class="coach-avatar" style="background:linear-gradient(135deg,#db2777,#f472b6);">👩‍💻</div><h3 style="font-weight:700;margin-bottom:.375rem;">Léa Fontaine</h3><div style="font-size:.8rem;color:var(--pink-light,#f472b6);margin-bottom:.625rem;">Coach Digital · 6 ans d'exp.</div><p style="font-size:.82rem;color:var(--grey-300);">Formatrice digitale. Spécialiste des apprenants à distance et formation accélérée.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="text-align:center;">
+    <div class="container" style="max-width:600px;">
+      <h2 class="heading-2 reveal">Prêt(e) à commencer<br>avec votre coach ?</h2>
+      <p class="body-lg reveal" style="color:var(--grey-300);margin:1.25rem auto 2.5rem;">7 jours d'essai gratuits. Sans engagement. Annulation possible à tout moment.</p>
+      <div class="hero-cta-group reveal" style="justify-content:center;">
+        <a href="inscription.html" class="btn btn-primary btn-lg">Choisir mon coach →</a>
+        <a href="contact.html" class="btn btn-outline btn-lg">Poser une question</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Brand Column -->
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="../images/logo-mark.svg" alt="DriveEU" style="height:44px;width:auto;">
+          <div>
+            <div class="footer-brand-name">Drive<span>EU</span></div>
+            <div style="font-size:.7rem;color:var(--grey-400);letter-spacing:.06em;text-transform:uppercase;">Permis européen</div>
+          </div>
+        </div>
+        <p class="footer-desc">
+          La plateforme européenne de référence pour l'obtention légale du permis de conduire. 
+          Formation certifiée, accompagnement personnalisé, résultats garantis.
+        </p>
+        <div class="footer-social">
+          <a href="#" class="footer-social-link" aria-label="Facebook">📘</a>
+          <a href="#" class="footer-social-link" aria-label="Instagram">📸</a>
+          <a href="#" class="footer-social-link" aria-label="Twitter/X">🐦</a>
+          <a href="#" class="footer-social-link" aria-label="LinkedIn">💼</a>
+          <a href="#" class="footer-social-link" aria-label="YouTube">▶️</a>
+          <a href="#" class="footer-social-link" aria-label="TikTok">🎵</a>
+        </div>
+        <div class="footer-countries" style="margin-top:1rem;">
+          <span class="footer-country">🇫🇷 France</span>
+          <span class="footer-country">🇩🇪 Allemagne</span>
+          <span class="footer-country">🇪🇸 Espagne</span>
+          <span class="footer-country">🇮🇹 Italie</span>
+          <span class="footer-country">🇧🇪 Belgique</span>
+        </div>
+      </div>
+
+      <!-- Services Column -->
+      <div class="footer-col">
+        <div class="footer-col-title">Services</div>
+        <div class="footer-links">
+          <a href="pages/formation-code.html" class="footer-link">→ Code de la route</a>
+          <a href="pages/formation-pratique.html" class="footer-link">→ Formation pratique</a>
+          <a href="pages/simulateur.html" class="footer-link">→ Simulateur d'examen</a>
+          <a href="pages/reservation.html" class="footer-link">→ Réservation d'examen</a>
+          <a href="pages/suivi-dossier.html" class="footer-link">→ Suivi de dossier</a>
+          <a href="pages/coaching.html" class="footer-link">→ Coaching personnalisé</a>
+          <a href="pages/formation-distance.html" class="footer-link">→ Formation à distance</a>
+          <a href="pages/support.html" class="footer-link">→ Support multilingue</a>
+        </div>
+      </div>
+
+      <!-- Permis Column -->
+      <div class="footer-col">
+        <div class="footer-col-title">Types de permis</div>
+        <div class="footer-links">
+          <a href="pages/types-permis.html#permis-b" class="footer-link">→ Permis B (voiture)</a>
+          <a href="pages/types-permis.html#permis-a" class="footer-link">→ Permis A (moto)</a>
+          <a href="pages/types-permis.html#permis-c" class="footer-link">→ Permis C (camion)</a>
+          <a href="pages/types-permis.html#permis-d" class="footer-link">→ Permis D (bus)</a>
+          <a href="pages/types-permis.html#permis-be" class="footer-link">→ Permis BE (remorque)</a>
+          <a href="pages/types-permis.html#permis-am" class="footer-link">→ Permis AM (cyclomoteur)</a>
+        </div>
+      </div>
+
+      <!-- Entreprise Column -->
+      <div class="footer-col">
+        <div class="footer-col-title">Entreprise</div>
+        <div class="footer-links">
+          <a href="pages/a-propos.html" class="footer-link">→ À propos</a>
+          <a href="pages/blog.html" class="footer-link">→ Blog & Conseils</a>
+          <a href="pages/temoignages.html" class="footer-link">→ Témoignages</a>
+          <a href="pages/faq.html" class="footer-link">→ FAQ</a>
+          <a href="pages/contact.html" class="footer-link">→ Contact</a>
+          <a href="pages/tarifs.html" class="footer-link">→ Tarifs</a>
+          <a href="pages/partenaires.html" class="footer-link">→ Partenaires</a>
+        </div>
+      </div>
+
+      <!-- Newsletter Column -->
+      <div class="footer-col">
+        <div class="footer-col-title">Newsletter</div>
+        <p style="font-size:.85rem;color:var(--grey-400);line-height:1.6;margin-bottom:var(--sp-4)">
+          Recevez nos conseils, actualités réglementaires et offres exclusives.
+        </p>
+        <div class="footer-newsletter-form">
+          <input type="email" class="footer-newsletter-input" placeholder="votre@email.com" aria-label="Adresse email">
+          <button class="footer-newsletter-btn" type="button">→</button>
+        </div>
+        <div class="footer-certs" style="margin-top:1rem;">
+          <div class="footer-cert">🔒 RGPD</div>
+          <div class="footer-cert">✅ Certifié EU</div>
+          <div class="footer-cert">🏆 ISO 9001</div>
+        </div>
+      </div>
+
+    </div><!-- end footer-grid -->
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">
+        © 2024 DriveEU SAS. Tous droits réservés. Société enregistrée en Europe.
+      </div>
+      <div class="footer-bottom-right">
+        <a href="pages/politique-confidentialite.html" class="footer-bottom-link">Confidentialité</a>
+        <a href="pages/conditions-generales.html" class="footer-bottom-link">CGU</a>
+        <a href="pages/mentions-legales.html" class="footer-bottom-link">Mentions légales</a>
+        <a href="pages/cookies.html" class="footer-bottom-link">Cookies</a>
+        <a href="pages/accessibilite.html" class="footer-bottom-link">Accessibilité</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+<script>
+  fetch('../partials/layout.html').then(r=>r.text()).then(h=>{
+    const parts=h.split('<!-- FOOTER_START -->');
+    document.getElementById('layout-header').innerHTML=parts[0];
+    if(parts[1])document.getElementById('layout-footer').innerHTML=parts[1];
+  }).catch(()=>{});
+</script>
+</body>
+</html>
